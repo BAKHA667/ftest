@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Философия бойынша тест</title>
+  <style>
+    :root {
+      --bg: #f3f5fb;
+      --text: #202039;
+      --muted: #6d7084;
+      --line: #dfe2ec;
+      --primary: #5b3bd6;
+      --primary-soft: #eeeaff;
+      --success: #147a52;
+      --success-soft: #e7f7f0;
+      --danger: #bd3545;
+      --danger-soft: #fff0f2;
+      --warning: #a36900;
+      --warning-soft: #fff5d9;
+      --shadow: 0 18px 50px rgba(39, 31, 88, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(110, 75, 235, .17), transparent 30rem),
+        radial-gradient(circle at 100% 20%, rgba(28, 180, 136, .1), transparent 25rem),
+        var(--bg);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 28px));
+      margin: auto;
+    }
+
+    header {
+      padding: 22px 0 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 850;
+    }
+
+    .logo {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(135deg, #7659ef, #4523b6);
+      box-shadow: 0 8px 20px rgba(91, 59, 214, .28);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 27px 0 22px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(31px, 5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    .facts {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .fact {
+      min-width: 130px;
+      padding: 10px 16px;
+      border: 1px solid rgba(223, 226, 236, .9);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .8);
+    }
+
+    .fact strong {
+      display: block;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+      padding: 16px 0 55px;
+    }
+
+    .sidebar,
+    .question-card,
+    .result-card {
+      border: 1px solid rgba(223, 226, 236, .95);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .96);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 16px;
+      padding: 19px;
+    }
+
+    .sidebar h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+
+    .sidebar p {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #e9eaf1;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #6545dd, #8c70f4);
+      transition: width .25s;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0 16px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .nav button {
+      display: grid;
+      aspect-ratio: 1;
+      min-width: 0;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--muted);
+      background: #f8f9fd;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav button:hover {
+      border-color: var(--primary);
+    }
+
+    .nav button.answered {
+      border-color: #a8dfc9;
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .nav button.wrong {
+      border-color: #efb6bd;
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .nav button.current {
+      border-color: var(--primary);
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 6px 15px rgba(91, 59, 214, .25);
+    }
+
+    .question-card {
+      min-height: 540px;
+      padding: clamp(22px, 4vw, 42px);
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 17px;
+    }
+
+    .number {
+      padding: 6px 11px;
+      border-radius: 99px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .instruction {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .question-card h2 {
+      margin: 0 0 24px;
+      font-size: clamp(21px, 3vw, 29px);
+      line-height: 1.3;
+      letter-spacing: -.02em;
+    }
+
+    .answers {
+      display: grid;
+      gap: 11px;
+    }
+
+    .answer {
+      position: relative;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) 26px;
+      gap: 13px;
+      align-items: center;
+      min-height: 64px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      background: #fff;
+      cursor: pointer;
+      transition: .18s;
+    }
+
+    .answer:hover {
+      border-color: #a899ed;
+      transform: translateY(-1px);
+    }
+
+    .answer input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .letter {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      background: #f8f9fd;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .answer-text {
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .status-icon {
+      font-size: 19px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .answer.correct {
+      border-color: #77caaa;
+      background: var(--success-soft);
+      box-shadow: 0 0 0 3px rgba(20, 122, 82, .07);
+    }
+
+    .answer.correct .letter {
+      border-color: var(--success);
+      color: #fff;
+      background: var(--success);
+    }
+
+    .answer.correct .status-icon {
+      color: var(--success);
+    }
+
+    .answer.incorrect {
+      border-color: #e89ba5;
+      background: var(--danger-soft);
+      box-shadow: 0 0 0 3px rgba(189, 53, 69, .06);
+    }
+
+    .answer.incorrect .letter {
+      border-color: var(--danger);
+      color: #fff;
+      background: var(--danger);
+    }
+
+    .answer.incorrect .status-icon {
+      color: var(--danger);
+    }
+
+    .answer.locked {
+      cursor: default;
+    }
+
+    .answer.locked:hover {
+      transform: none;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+    }
+
+    .feedback.visible {
+      display: block;
+      animation: reveal .25s ease;
+    }
+
+    .feedback.good {
+      border: 1px solid #a8dfc9;
+      color: #105e41;
+      background: var(--success-soft);
+    }
+
+    .feedback.bad {
+      border: 1px solid #efb6bd;
+      color: #92303c;
+      background: var(--danger-soft);
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .feedback p {
+      margin: 5px 0 0;
+      font-size: 14px;
+    }
+
+    .correct-line {
+      font-weight: 800;
+    }
+
+    .autobar {
+      height: 4px;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: rgba(32, 32, 57, .12);
+    }
+
+    .autobar i {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: currentColor;
+      transform-origin: left;
+      animation: countdown 1.1s linear forwards;
+    }
+
+    .autonote {
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: .8;
+    }
+
+    @keyframes countdown {
+      from {
+        transform: scaleX(1);
+      }
+
+      to {
+        transform: scaleX(0);
+      }
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 27px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn {
+      min-height: 45px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-weight: 800;
+      transition: .18s;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: .42;
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      color: var(--text);
+      background: #fff;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 7px 18px rgba(91, 59, 214, .22);
+    }
+
+    .btn-success {
+      color: #fff;
+      background: var(--success);
+    }
+
+    .notice {
+      display: none;
+      margin-top: 15px;
+      padding: 12px 14px;
+      border: 1px solid #edcf86;
+      border-radius: 12px;
+      color: var(--warning);
+      background: var(--warning-soft);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .notice.visible,
+    .result-card.visible {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .result-card {
+      display: none;
+      grid-column: 2;
+      padding: clamp(25px, 5vw, 50px);
+      text-align: center;
+    }
+
+    .score-ring {
+      position: relative;
+      display: grid;
+      width: 158px;
+      height: 158px;
+      margin: auto;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) 0deg, #e9eaf1 0deg);
+    }
+
+    .score-ring::before {
+      position: absolute;
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: #fff;
+      content: "";
+    }
+
+    .score {
+      position: relative;
+      z-index: 1;
+    }
+
+    .score strong {
+      display: block;
+      font-size: 33px;
+      line-height: 1;
+    }
+
+    .score span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .result-card h2 {
+      margin: 22px 0 7px;
+      font-size: 29px;
+    }
+
+    .result-card > p {
+      max-width: 580px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      max-width: 660px;
+      margin: 27px auto;
+    }
+
+    .result-stat {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f8f9fd;
+    }
+
+    .result-stat strong {
+      display: block;
+      font-size: 24px;
+    }
+
+    .result-stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .result-card {
+        grid-column: 1;
+      }
+
+      .nav {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .nav {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .fact {
+        min-width: 0;
+        padding: 9px 5px;
+      }
+
+      .meta,
+      .controls {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .answer {
+        grid-template-columns: 34px minmax(0, 1fr) 22px;
+        padding: 11px;
+      }
+
+      .letter {
+        width: 32px;
+        height: 32px;
+      }
+
+      .controls .btn {
+        width: 100%;
+      }
+
+      .result-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">Ф</div>
+        <div>
+          Философия тесті
+          <small>Жауап бірден тексеріліп, келесі сұрақ өзі ашылады</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="container">
+      <h1>Философия бойынша тест</h1>
+      <p>Нұсқаны таңдаңыз: дұрыс жауап жасыл, қате жауап қызыл болып көрсетіледі, содан соң сайт келесі сұраққа автоматты өтеді.</p>
+
+      <div class="facts">
+        <div class="fact">
+          <strong>25</strong>
+          <span>сұрақ</span>
+        </div>
+        <div class="fact">
+          <strong>100</strong>
+          <span>жалпы балл</span>
+        </div>
+        <div class="fact">
+          <strong>Авто</strong>
+          <span>келесі сұрақ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container layout" id="quizArea">
+    <aside class="sidebar" id="sidebar">
+      <h2>Тест барысы</h2>
+      <p>Нөмірді басып, қажетті сұраққа өтіңіз.</p>
+
+      <div class="progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="progress-text">
+        <span id="progressLabel">0 / 25</span>
+        <span id="progressPercent">0%</span>
+      </div>
+
+      <div class="nav" id="questionNav"></div>
+    </aside>
+
+    <section class="question-card" id="questionCard">
+      <div class="meta">
+        <span class="number" id="questionNumber">1-сұрақ</span>
+        <span class="instruction">Бір жауапты таңдаңыз</span>
+      </div>
+
+      <h2 id="questionTitle"></h2>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+
+      <div class="notice" id="notice">
+        Нәтижені көру үшін барлық сұраққа жауап беріңіз.
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-secondary" id="prevButton" type="button">← Алдыңғы</button>
+        <button class="btn btn-primary" id="nextButton" type="button">Келесі →</button>
+        <button class="btn btn-success hidden" id="submitButton" type="button">Нәтижені шығару</button>
+      </div>
+    </section>
+
+    <section class="result-card" id="resultCard">
+      <div class="score-ring" id="scoreRing">
+        <div class="score">
+          <strong id="scorePercent">0%</strong>
+          <span id="scorePoints">0 / 100 балл</span>
+        </div>
+      </div>
+
+      <h2 id="resultTitle">Тест аяқталды</h2>
+      <p id="resultMessage"></p>
+
+      <div class="result-stats">
+        <div class="result-stat">
+          <strong id="correctCount">0</strong>
+          <span>дұрыс жауап</span>
+        </div>
+        <div class="result-stat">
+          <strong id="incorrectCount">0</strong>
+          <span>қате жауап</span>
+        </div>
+        <div class="result-stat">
+          <strong id="finalPercent">0%</strong>
+          <span>нәтиже</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="restartButton" type="button">Тестті қайта бастау</button>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "«Тарих саясатты жасайды», – деп тұжырымдаған кім?",
+        o: ["Кампанелла", "Руссо", "Ленин", "Гоббс", "Макиавелли"],
+        a: 4,
+        e: "Берілген нұсқалардың ішінде бұл тұжырым Макиавеллидің саяси көзқарастарымен байланыстырылады."
+      },
+      {
+        q: "Қайта өрлеу дәуірінің ерекшелігіне жатпайтыны қайсысы?",
+        o: ["Гелиоцентризм", "Пантеизм", "Психоанализ", "Гуманизм", "Утопизм"],
+        a: 2,
+        e: "Психоанализ XIX ғасырдың соңы мен XX ғасырдың басында қалыптасты."
+      },
+      {
+        q: "Ведаларды аяқтайтын ең соңғы және философиялық бөлімі:",
+        o: ["Самхиттер", "Араньяктар", "Веда", "Кшатрилер", "Упанишадтар"],
+        a: 4,
+        e: "Упанишадтар Ведалардың қорытынды философиялық бөлімі болып саналады."
+      },
+      {
+        q: "Ренессанс философиясының маңызды белгісі:",
+        o: ["Атеизм", "Социоцентризм", "Теологизм", "Антропоцентризм", "Космоцентризм"],
+        a: 3,
+        e: "Ренессанс философиясы адамды басты орынға қойған антропоцентризммен сипатталады."
+      },
+      {
+        q: "Аксиология бұл:",
+        o: [
+          "Құндылықтар туралы ілім",
+          "Қарама-қарсы екі түпнегіздің теңдігін жариялайтын ілім",
+          "Қайшылық туралы философиялық тәсіл",
+          "Барлық тіршілікті жаратқан шығармашылық бастама",
+          "Идеяны немесе рухты алғашқы орынға қоятын бағыт"
+        ],
+        a: 0,
+        e: "Аксиология құндылықтардың табиғатын, түрлерін және маңызын зерттейді."
+      },
+      {
+        q: "«Өмір сүргендіктен ойлаймын» деген философиялық пайымдау кімге қатысты?",
+        o: ["Сократ", "Паскаль", "Декарт", "Аристотель", "Спиноза"],
+        a: 1,
+        e: "Тесттегі дұрыс жауап ретінде Блез Паскаль берілген."
+      },
+      {
+        q: "Материализм мен идеализм арасындағы пікірталастан бас тартып, ғылыми білімге бет бұруды ұсынған бағыт:",
+        o: ["Марксизм", "Экзистенциализм", "Позитивизм", "Иррационализм", "Герменевтика"],
+        a: 2,
+        e: "Позитивизм білімді ғылыми тәжірибе мен нақты деректерге негіздеуді талап етеді."
+      },
+      {
+        q: "Физикалық әлемнен тыс жатқан «сезімнен жоғары» әлемді зерттейтін ілім:",
+        o: ["Онтология", "Метафизика", "Диалектика", "Теоцентризм", "Натурфилософия"],
+        a: 1,
+        e: "Метафизика болмыстың тәжірибеден тыс түпкі негіздерін зерттейді."
+      },
+      {
+        q: "Батыс Еуропа тарих философиясы шын мәнісінде кімнен басталады?",
+        o: ["Ламетриден", "Дидродан", "Вольтерден", "Руссодан", "Гоббстан"],
+        a: 2,
+        e: "Тарих философиясының басталуы және осы атаудың қолданысы Вольтермен байланысты."
+      },
+      {
+        q: "Кратилдің ұстазы кім?",
+        o: ["Сюнь Цзы", "Хайдеггер", "Гераклит", "Аматэрасу", "Рамакришна"],
+        a: 2,
+        e: "Кратил Гераклиттің дүниенің үздіксіз өзгеруі туралы ілімін жалғастырған."
+      },
+      {
+        q: "Философияны заттардың себептері мен принциптерін тану ғылымы деп түсіндірген ойшыл:",
+        o: ["Платон", "Бэкон", "Диоген", "Декарт", "Аристотель"],
+        a: 4,
+        e: "Аристотель философияны алғашқы себептер мен бастамаларды зерттейтін ғылым деп санады."
+      },
+      {
+        q: "Конфуций философиясындағы «есімдерді өзгерту» нені білдіреді?",
+        o: [
+          "Жеке адамдарды тәрбиелеуді",
+          "Шындықты түзеуді",
+          "Атын ауыстыруды",
+          "Діни мәтіндерді аударуды",
+          "Мұндай ұғым Конфуцийде жоқ"
+        ],
+        a: 1,
+        e: "Есімдерді түзеу атаулардың шындыққа және қоғамдық міндеттерге сәйкес болуын білдіреді."
+      },
+      {
+        q: "Абсолют бұл:",
+        o: [
+          "Әлемнің түпнегізі мен алғашқы бастамасын, толық жетілген болмысын білдіретін категория",
+          "Сананы алғашқы орынға қоятын философиялық бағыт",
+          "Қайшылықты тұжырымдайтын философиялық тәсіл",
+          "Барлық тіршілікті жаратқан шығармашылық бастама",
+          "Қарама-қарсы екі түпнегіздің теңдігін жариялайтын ілім"
+        ],
+        a: 0,
+        e: "Абсолют тәуелсіз, шартсыз және толыққанды жетілген болмысты білдіреді."
+      },
+      {
+        q: "Антикалық философиядан әл-Фараби қабылдаған маңызды дәстүрдің атауы:",
+        o: ["Идеализм", "Материализм", "Гилозоизм", "Перипатетизм", "Мистицизм"],
+        a: 3,
+        e: "Әл-Фараби Аристотель ілімін жалғастырған шығыстық перипатетизм өкілі болды."
+      },
+      {
+        q: "Фетишизм дегеніміз:",
+        o: [
+          "Әртүрлі заттарға және табиғат құбылыстарына табыну",
+          "Араласқан, бөлінбеген деген мағына",
+          "Өз тегін белгілі бір жануармен байланыстырып, соған табыну",
+          "Даналыққа құштарлық",
+          "Аңдар мен жануарларға қасиет беру"
+        ],
+        a: 0,
+        e: "Фетишизм белгілі бір затта табиғаттан тыс күш бар деп сенуді білдіреді."
+      },
+      {
+        q: "Логика бұл:",
+        o: [
+          "Ойдың дұрыс жұмыс істеуі туралы жалпы түсінік",
+          "Танымның субъектісі, объектісі және ақиқат туралы ілім",
+          "Дұрыс ойлау, пайымдау, қорытынды жасау және дәлелдеу туралы ілім",
+          "Жалпы дүние туралы ілім",
+          "Адам туралы ілім"
+        ],
+        a: 2,
+        e: "Логика дұрыс ойлаудың формалары мен заңдарын зерттейді."
+      },
+      {
+        q: "Танымның мәнін түсіндіру үшін үңгір туралы мифті қолданған ойшыл:",
+        o: ["Кант", "Ницше", "Маркс", "Платон", "Шопенгауэр"],
+        a: 3,
+        e: "Платонның үңгір аллегориясы көрініс пен шынайы білімнің айырмасын түсіндіреді."
+      },
+      {
+        q: "Будданың «төрт ізгі ақиқатының» ішінде жоқ тұжырым:",
+        o: [
+          "Азаптану бар",
+          "Азаптанудан босану бар",
+          "Азаптанудың себебі бар",
+          "Азаптанудан құтылуға болмайды",
+          "Азаптанудан босануға апаратын жол бар"
+        ],
+        a: 3,
+        e: "Буддизм бойынша азаптан құтылуға болады және оған апаратын арнайы жол бар."
+      },
+      {
+        q: "Веда жүйесінен тыс өзіндік материализмін қалыптастырған мектеп:",
+        o: ["Хатха-йога", "Пратьяхара", "Дхьяна", "Дхарана", "Чарвака-локаята"],
+        a: 4,
+        e: "Чарвака-локаята Ведалардың беделін мойындамаған материалистік мектеп болды."
+      },
+      {
+        q: "Қоғамдық сананың формасына жатпайтын ұғымды көрсетіңіз:",
+        o: ["Дін", "Философия", "Ақиқат", "Құқық", "Мораль"],
+        a: 2,
+        e: "Ақиқат қоғамдық сананың жеке формасы емес, танымның сипаты немесе нәтижесі."
+      },
+      {
+        q: "Категориялық императивтің авторы кім?",
+        o: ["Г. Гегель", "Ф. Бэкон", "О. Конт", "И. Кант", "Ф. Фихте"],
+        a: 3,
+        e: "Категориялық императивті моральдық қағида ретінде Иммануил Кант тұжырымдады."
+      },
+      {
+        q: "Құдайды философияның орталық мәселесі ретінде қарастыратын термин:",
+        o: ["Креационизм", "Патристика", "Теоцентризм", "Схоластика", "Апологетика"],
+        a: 2,
+        e: "Теоцентризм Құдайды дүниетанымның және философиялық пайымдаудың орталығына қояды."
+      },
+      {
+        q: "Майевтика бұл:",
+        o: [
+          "Өмірдің мәнін түсіну тәсілі",
+          "Өз бетімен ақиқатты табуға үйрету тәсілі",
+          "Дұрыс жол табу тәсілі",
+          "Шынайы болу",
+          "Жылдам жетістікке жету тәсілі"
+        ],
+        a: 1,
+        e: "Сократтың майевтикасы сұрақтар арқылы адамның ақиқатты өз бетінше табуына көмектеседі."
+      },
+      {
+        q: "Николай Кузанский тұжырымдаған мәселе:",
+        o: [
+          "Ноэзис пен ноэма",
+          "Танатос пен эрос",
+          "Субстанция мен акциденция",
+          "Минимум мен максимум",
+          "Базис пен қондырма"
+        ],
+        a: 3,
+        e: "Николай Кузанский максимум мен минимумның сәйкестігі туралы идеяны дамытты."
+      },
+      {
+        q: "Философияның басты сұрағы:",
+        o: [
+          "Жаңалық ашу",
+          "Диалектика мен метафизика мәселелері",
+          "Мифология, дін және философияның арақатынасы",
+          "Ғылым мен діннің арақатынасын зерттеу",
+          "Ойлаудың болмысқа және болмыстың ойлауға қатынасы"
+        ],
+        a: 4,
+        e: "Философияның негізгі мәселесі ойлау мен болмыстың, сана мен материяның арақатынасына қатысты."
+      }
+    ];
+
+    const AUTO_DELAY = 1100;
+
+    let current = 0;
+    let answers = new Array(questions.length).fill(null);
+    let autoTimer = null;
+
+    const questionTitle = document.getElementById("questionTitle");
+    const questionNumber = document.getElementById("questionNumber");
+    const answersBox = document.getElementById("answers");
+    const feedback = document.getElementById("feedback");
+    const nav = document.getElementById("questionNav");
+    const prevButton = document.getElementById("prevButton");
+    const nextButton = document.getElementById("nextButton");
+    const submitButton = document.getElementById("submitButton");
+    const notice = document.getElementById("notice");
+    const questionCard = document.getElementById("questionCard");
+
+    function cancelAuto() {
+      if (autoTimer) {
+        clearTimeout(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function render(options) {
+      const settings = options || {};
+      const item = questions[current];
+      const selected = answers[current];
+
+      questionNumber.textContent = `${current + 1}-сұрақ`;
+      questionTitle.textContent = item.q;
+      answersBox.innerHTML = "";
+
+      item.o.forEach((option, index) => {
+        const label = document.createElement("label");
+        label.className = "answer";
+
+        if (selected !== null) {
+          label.classList.add("locked");
+
+          if (index === item.a) {
+            label.classList.add("correct");
+          } else if (index === selected) {
+            label.classList.add("incorrect");
+          }
+        }
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `q-${current}`;
+        input.disabled = selected !== null;
+        input.checked = selected === index;
+
+        const letter = document.createElement("span");
+        letter.className = "letter";
+        letter.textContent = String.fromCharCode(65 + index);
+
+        const text = document.createElement("span");
+        text.className = "answer-text";
+        text.textContent = option;
+
+        const icon = document.createElement("span");
+        icon.className = "status-icon";
+
+        if (selected !== null && index === item.a) {
+          icon.textContent = "✓";
+        } else if (selected !== null && index === selected && selected !== item.a) {
+          icon.textContent = "×";
+        }
+
+        input.addEventListener("change", () => selectAnswer(index));
+
+        label.append(input, letter, text, icon);
+        answersBox.appendChild(label);
+      });
+
+      showFeedback(settings.auto === true);
+      prevButton.disabled = current === 0;
+
+      const last = current === questions.length - 1;
+      nextButton.classList.toggle("hidden", last);
+      submitButton.classList.toggle("hidden", !last);
+
+      renderNav();
+      updateProgress();
+    }
+
+    function selectAnswer(index) {
+      if (answers[current] !== null) return;
+
+      answers[current] = index;
+      notice.classList.remove("visible");
+      render({ auto: true });
+
+      cancelAuto();
+      autoTimer = setTimeout(() => {
+        autoTimer = null;
+
+        if (current < questions.length - 1) {
+          current++;
+          render();
+          questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          showResults();
+        }
+      }, AUTO_DELAY);
+    }
+
+    function showFeedback(withCountdown) {
+      const selected = answers[current];
+      const item = questions[current];
+
+      feedback.className = "feedback";
+      feedback.innerHTML = "";
+
+      if (selected === null) return;
+
+      const correct = selected === item.a;
+      feedback.classList.add("visible", correct ? "good" : "bad");
+
+      const title = document.createElement("strong");
+      title.textContent = correct ? "✓ Дұрыс жауап!" : "× Қате жауап";
+
+      const correctLine = document.createElement("p");
+      correctLine.className = "correct-line";
+      correctLine.textContent = `Дұрыс жауап: ${item.o[item.a]}`;
+
+      const explanation = document.createElement("p");
+      explanation.textContent = item.e;
+
+      feedback.append(title, correctLine, explanation);
+
+      if (withCountdown) {
+        const note = document.createElement("div");
+        note.className = "autonote";
+        note.textContent = current < questions.length - 1
+          ? "Келесі сұраққа өтіп жатырмыз…"
+          : "Нәтиже дайындалып жатыр…";
+
+        const bar = document.createElement("div");
+        bar.className = "autobar";
+        bar.innerHTML = "<i></i>";
+
+        feedback.append(note, bar);
+      }
+    }
+
+    function renderNav() {
+      nav.innerHTML = "";
+
+      questions.forEach((item, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = index + 1;
+
+        if (answers[index] !== null) {
+          button.classList.add(answers[index] === item.a ? "answered" : "wrong");
+        }
+
+        if (index === current) button.classList.add("current");
+
+        button.addEventListener("click", () => {
+          cancelAuto();
+          current = index;
+          notice.classList.remove("visible");
+          render();
+          questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        nav.appendChild(button);
+      });
+    }
+
+    function updateProgress() {
+      const count = answers.filter(answer => answer !== null).length;
+      const percent = Math.round(count / questions.length * 100);
+
+      document.getElementById("progressFill").style.width = `${percent}%`;
+      document.getElementById("progressLabel").textContent = `${count} / ${questions.length}`;
+      document.getElementById("progressPercent").textContent = `${percent}%`;
+    }
+
+    function showResults() {
+      cancelAuto();
+
+      const firstEmpty = answers.findIndex(answer => answer === null);
+
+      if (firstEmpty !== -1) {
+        current = firstEmpty;
+        render();
+        notice.classList.add("visible");
+        questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      const correct = answers.reduce(
+        (sum, answer, index) => sum + (answer === questions[index].a ? 1 : 0),
+        0
+      );
+
+      const incorrect = questions.length - correct;
+      const percent = Math.round(correct / questions.length * 100);
+      const points = correct * 4;
+      const degrees = percent * 3.6;
+
+      questionCard.classList.add("hidden");
+      document.getElementById("sidebar").classList.add("hidden");
+      document.getElementById("hero").classList.add("hidden");
+      document.getElementById("resultCard").classList.add("visible");
+
+      document.getElementById("scoreRing").style.background =
+        `conic-gradient(var(--primary) 0deg ${degrees}deg, #e9eaf1 ${degrees}deg 360deg)`;
+
+      document.getElementById("scorePercent").textContent = `${percent}%`;
+      document.getElementById("scorePoints").textContent = `${points} / 100 балл`;
+      document.getElementById("correctCount").textContent = correct;
+      document.getElementById("incorrectCount").textContent = incorrect;
+      document.getElementById("finalPercent").textContent = `${percent}%`;
+
+      const title = document.getElementById("resultTitle");
+      const message = document.getElementById("resultMessage");
+
+      if (percent >= 90) {
+        title.textContent = "Өте жақсы нәтиже!";
+        message.textContent = "Философия тақырыптарын өте жақсы меңгергенсіз.";
+      } else if (percent >= 75) {
+        title.textContent = "Жақсы нәтиже!";
+        message.textContent = "Негізгі тақырыптарды жақсы білесіз.";
+      } else if (percent >= 50) {
+        title.textContent = "Орташа нәтиже";
+        message.textContent = "Кейбір тақырыптарды қайта қарастырған дұрыс.";
+      } else {
+        title.textContent = "Қайталау қажет";
+        message.textContent = "Түсіндірмелерді оқып, тестті қайта орындап көріңіз.";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restart() {
+      cancelAuto();
+      current = 0;
+      answers = new Array(questions.length).fill(null);
+
+      document.getElementById("resultCard").classList.remove("visible");
+      questionCard.classList.remove("hidden");
+      document.getElementById("sidebar").classList.remove("hidden");
+      document.getElementById("hero").classList.remove("hidden");
+      notice.classList.remove("visible");
+
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    prevButton.addEventListener("click", () => {
+      cancelAuto();
+
+      if (current > 0) {
+        current--;
+        notice.classList.remove("visible");
+        render();
+      }
+    });
+
+    nextButton.addEventListener("click", () => {
+      cancelAuto();
+
+      if (current < questions.length - 1) {
+        current++;
+        notice.classList.remove("visible");
+        render();
+      }
+    });
+
+    submitButton.addEventListener("click", showResults);
+    document.getElementById("restartButton").addEventListener("click", restart);
+
+    render();
+  </script>
+</body>
+</html>
