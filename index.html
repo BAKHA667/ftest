@@ -1,1238 +1,427 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Философия бойынша тест</title>
-  <style>
-    :root {
-      --bg: #f3f5fb;
-      --text: #202039;
-      --muted: #6d7084;
-      --line: #dfe2ec;
-      --primary: #5b3bd6;
-      --primary-soft: #eeeaff;
-      --success: #147a52;
-      --success-soft: #e7f7f0;
-      --danger: #bd3545;
-      --danger-soft: #fff0f2;
-      --warning: #a36900;
-      --warning-soft: #fff5d9;
-      --shadow: 0 18px 50px rgba(39, 31, 88, .12);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 10% 0%, rgba(110, 75, 235, .17), transparent 30rem),
-        radial-gradient(circle at 100% 20%, rgba(28, 180, 136, .1), transparent 25rem),
-        var(--bg);
-      font-family: Inter, Arial, sans-serif;
-      line-height: 1.5;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 28px));
-      margin: auto;
-    }
-
-    header {
-      padding: 22px 0 8px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 850;
-    }
-
-    .logo {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      border-radius: 13px;
-      color: #fff;
-      background: linear-gradient(135deg, #7659ef, #4523b6);
-      box-shadow: 0 8px 20px rgba(91, 59, 214, .28);
-    }
-
-    .brand small {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .hero {
-      padding: 27px 0 22px;
-      text-align: center;
-    }
-
-    .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(31px, 5vw, 52px);
-      line-height: 1.08;
-      letter-spacing: -.04em;
-    }
-
-    .hero p {
-      max-width: 680px;
-      margin: auto;
-      color: var(--muted);
-    }
-
-    .facts {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-      flex-wrap: wrap;
-    }
-
-    .fact {
-      min-width: 130px;
-      padding: 10px 16px;
-      border: 1px solid rgba(223, 226, 236, .9);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, .8);
-    }
-
-    .fact strong {
-      display: block;
-    }
-
-    .fact span {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-      gap: 22px;
-      align-items: start;
-      padding: 16px 0 55px;
-    }
-
-    .sidebar,
-    .question-card,
-    .result-card {
-      border: 1px solid rgba(223, 226, 236, .95);
-      border-radius: 22px;
-      background: rgba(255, 255, 255, .96);
-      box-shadow: var(--shadow);
-    }
-
-    .sidebar {
-      position: sticky;
-      top: 16px;
-      padding: 19px;
-    }
-
-    .sidebar h2 {
-      margin: 0 0 4px;
-      font-size: 16px;
-    }
-
-    .sidebar p {
-      margin: 0 0 15px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .progress {
-      height: 9px;
-      overflow: hidden;
-      border-radius: 99px;
-      background: #e9eaf1;
-    }
-
-    .progress-fill {
-      width: 0;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #6545dd, #8c70f4);
-      transition: width .25s;
-    }
-
-    .progress-text {
-      display: flex;
-      justify-content: space-between;
-      margin: 8px 0 16px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .nav {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-    }
-
-    .nav button {
-      display: grid;
-      aspect-ratio: 1;
-      min-width: 0;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      color: var(--muted);
-      background: #f8f9fd;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .nav button:hover {
-      border-color: var(--primary);
-    }
-
-    .nav button.answered {
-      border-color: #a8dfc9;
-      color: var(--success);
-      background: var(--success-soft);
-    }
-
-    .nav button.wrong {
-      border-color: #efb6bd;
-      color: var(--danger);
-      background: var(--danger-soft);
-    }
-
-    .nav button.current {
-      border-color: var(--primary);
-      color: #fff;
-      background: var(--primary);
-      box-shadow: 0 6px 15px rgba(91, 59, 214, .25);
-    }
-
-    .question-card {
-      min-height: 540px;
-      padding: clamp(22px, 4vw, 42px);
-    }
-
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 17px;
-    }
-
-    .number {
-      padding: 6px 11px;
-      border-radius: 99px;
-      color: var(--primary);
-      background: var(--primary-soft);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .instruction {
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .question-card h2 {
-      margin: 0 0 24px;
-      font-size: clamp(21px, 3vw, 29px);
-      line-height: 1.3;
-      letter-spacing: -.02em;
-    }
-
-    .answers {
-      display: grid;
-      gap: 11px;
-    }
-
-    .answer {
-      position: relative;
-      display: grid;
-      grid-template-columns: 38px minmax(0, 1fr) 26px;
-      gap: 13px;
-      align-items: center;
-      min-height: 64px;
-      padding: 12px 16px;
-      border: 1.5px solid var(--line);
-      border-radius: 15px;
-      background: #fff;
-      cursor: pointer;
-      transition: .18s;
-    }
-
-    .answer:hover {
-      border-color: #a899ed;
-      transform: translateY(-1px);
-    }
-
-    .answer input {
-      position: absolute;
-      opacity: 0;
-    }
-
-    .letter {
-      display: grid;
-      width: 36px;
-      height: 36px;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      color: var(--muted);
-      background: #f8f9fd;
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    .answer-text {
-      font-size: 15px;
-      font-weight: 650;
-    }
-
-    .status-icon {
-      font-size: 19px;
-      font-weight: 900;
-      text-align: center;
-    }
-
-    .answer.correct {
-      border-color: #77caaa;
-      background: var(--success-soft);
-      box-shadow: 0 0 0 3px rgba(20, 122, 82, .07);
-    }
-
-    .answer.correct .letter {
-      border-color: var(--success);
-      color: #fff;
-      background: var(--success);
-    }
-
-    .answer.correct .status-icon {
-      color: var(--success);
-    }
-
-    .answer.incorrect {
-      border-color: #e89ba5;
-      background: var(--danger-soft);
-      box-shadow: 0 0 0 3px rgba(189, 53, 69, .06);
-    }
-
-    .answer.incorrect .letter {
-      border-color: var(--danger);
-      color: #fff;
-      background: var(--danger);
-    }
-
-    .answer.incorrect .status-icon {
-      color: var(--danger);
-    }
-
-    .answer.locked {
-      cursor: default;
-    }
-
-    .answer.locked:hover {
-      transform: none;
-    }
-
-    .feedback {
-      display: none;
-      margin-top: 18px;
-      padding: 16px 18px;
-      border-radius: 14px;
-    }
-
-    .feedback.visible {
-      display: block;
-      animation: reveal .25s ease;
-    }
-
-    .feedback.good {
-      border: 1px solid #a8dfc9;
-      color: #105e41;
-      background: var(--success-soft);
-    }
-
-    .feedback.bad {
-      border: 1px solid #efb6bd;
-      color: #92303c;
-      background: var(--danger-soft);
-    }
-
-    .feedback strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 16px;
-    }
-
-    .feedback p {
-      margin: 5px 0 0;
-      font-size: 14px;
-    }
-
-    .correct-line {
-      font-weight: 800;
-    }
-
-    .autobar {
-      height: 4px;
-      margin-top: 12px;
-      overflow: hidden;
-      border-radius: 99px;
-      background: rgba(32, 32, 57, .12);
-    }
-
-    .autobar i {
-      display: block;
-      width: 100%;
-      height: 100%;
-      background: currentColor;
-      transform-origin: left;
-      animation: countdown 1.1s linear forwards;
-    }
-
-    .autonote {
-      margin-top: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      opacity: .8;
-    }
-
-    @keyframes countdown {
-      from {
-        transform: scaleX(1);
-      }
-
-      to {
-        transform: scaleX(0);
-      }
-    }
-
-    @keyframes reveal {
-      from {
-        opacity: 0;
-        transform: translateY(-5px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .controls {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 27px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-    }
-
-    .btn {
-      min-height: 45px;
-      padding: 0 18px;
-      border: 1px solid transparent;
-      border-radius: 12px;
-      font-weight: 800;
-      transition: .18s;
-    }
-
-    .btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-    }
-
-    .btn:disabled {
-      cursor: not-allowed;
-      opacity: .42;
-    }
-
-    .btn-secondary {
-      border-color: var(--line);
-      color: var(--text);
-      background: #fff;
-    }
-
-    .btn-primary {
-      color: #fff;
-      background: var(--primary);
-      box-shadow: 0 7px 18px rgba(91, 59, 214, .22);
-    }
-
-    .btn-success {
-      color: #fff;
-      background: var(--success);
-    }
-
-    .notice {
-      display: none;
-      margin-top: 15px;
-      padding: 12px 14px;
-      border: 1px solid #edcf86;
-      border-radius: 12px;
-      color: var(--warning);
-      background: var(--warning-soft);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .notice.visible,
-    .result-card.visible {
-      display: block;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .result-card {
-      display: none;
-      grid-column: 2;
-      padding: clamp(25px, 5vw, 50px);
-      text-align: center;
-    }
-
-    .score-ring {
-      position: relative;
-      display: grid;
-      width: 158px;
-      height: 158px;
-      margin: auto;
-      place-items: center;
-      border-radius: 50%;
-      background: conic-gradient(var(--primary) 0deg, #e9eaf1 0deg);
-    }
-
-    .score-ring::before {
-      position: absolute;
-      width: 124px;
-      height: 124px;
-      border-radius: 50%;
-      background: #fff;
-      content: "";
-    }
-
-    .score {
-      position: relative;
-      z-index: 1;
-    }
-
-    .score strong {
-      display: block;
-      font-size: 33px;
-      line-height: 1;
-    }
-
-    .score span {
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .result-card h2 {
-      margin: 22px 0 7px;
-      font-size: 29px;
-    }
-
-    .result-card > p {
-      max-width: 580px;
-      margin: auto;
-      color: var(--muted);
-    }
-
-    .result-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 11px;
-      max-width: 660px;
-      margin: 27px auto;
-    }
-
-    .result-stat {
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #f8f9fd;
-    }
-
-    .result-stat strong {
-      display: block;
-      font-size: 24px;
-    }
-
-    .result-stat span {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    @media (max-width: 800px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        position: static;
-      }
-
-      .result-card {
-        grid-column: 1;
-      }
-
-      .nav {
-        grid-template-columns: repeat(10, 1fr);
-      }
-    }
-
-    @media (max-width: 540px) {
-      .nav {
-        grid-template-columns: repeat(5, 1fr);
-      }
-
-      .facts {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .fact {
-        min-width: 0;
-        padding: 9px 5px;
-      }
-
-      .meta,
-      .controls {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .answer {
-        grid-template-columns: 34px minmax(0, 1fr) 22px;
-        padding: 11px;
-      }
-
-      .letter {
-        width: 32px;
-        height: 32px;
-      }
-
-      .controls .btn {
-        width: 100%;
-      }
-
-      .result-stats {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Философия бойынша тест</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#f3f5fb;--text:#202039;--muted:#6d7084;--line:#dfe2ec;--primary:#5b3bd6;--primary-soft:#eeeaff;--success:#147a52;--success-soft:#e7f7f0;--danger:#bd3545;--danger-soft:#fff0f2;--warning:#a36900;--warning-soft:#fff5d9;--shadow:0 18px 50px rgba(39,31,88,.12)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(circle at 10% 0%,rgba(110,75,235,.17),transparent 30rem),radial-gradient(circle at 100% 20%,rgba(28,180,136,.1),transparent 25rem),var(--bg);font-family:Inter,Arial,sans-serif;line-height:1.5}
+button,input{font:inherit}button{cursor:pointer}
+.container{width:min(1120px,calc(100% - 28px));margin:auto}
+header{padding:22px 0 8px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850}
+.logo{display:grid;width:42px;height:42px;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(135deg,#7659ef,#4523b6);box-shadow:0 8px 20px rgba(91,59,214,.28)}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.hero{padding:27px 0 22px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:clamp(31px,5vw,52px);line-height:1.08;letter-spacing:-.04em}
+.hero p{max-width:680px;margin:auto;color:var(--muted)}
+.facts{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.fact{min-width:130px;padding:10px 16px;border:1px solid rgba(223,226,236,.9);border-radius:14px;background:rgba(255,255,255,.8)}
+.fact strong{display:block}.fact span{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start;padding:16px 0 55px}
+.sidebar,.question-card,.result-card{border:1px solid rgba(223,226,236,.95);border-radius:22px;background:rgba(255,255,255,.96);box-shadow:var(--shadow)}
+.sidebar{position:sticky;top:16px;padding:19px}
+.sidebar h2{margin:0 0 4px;font-size:16px}
+.sidebar p{margin:0 0 15px;color:var(--muted);font-size:12px}
+.progress{height:9px;overflow:hidden;border-radius:99px;background:#e9eaf1}
+.progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6545dd,#8c70f4);transition:width .25s}
+.progress-text{display:flex;justify-content:space-between;margin:8px 0 16px;color:var(--muted);font-size:12px;font-weight:700}
+.nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:260px;overflow-y:auto}
+.nav button{display:grid;aspect-ratio:1;min-width:0;place-items:center;border:1px solid var(--line);border-radius:9px;color:var(--muted);background:#f8f9fd;font-size:11px;font-weight:800;padding:0}
+.nav button:hover{border-color:var(--primary)}
+.nav button.answered{border-color:#a8dfc9;color:var(--success);background:var(--success-soft)}
+.nav button.wrong{border-color:#efb6bd;color:var(--danger);background:var(--danger-soft)}
+.nav button.current{border-color:var(--primary);color:#fff;background:var(--primary);box-shadow:0 6px 15px rgba(91,59,214,.25)}
+.shuffle-btn{width:100%;margin-top:16px}
+.question-card{min-height:540px;padding:clamp(22px,4vw,42px)}
+.meta{display:flex;justify-content:space-between;gap:10px;margin-bottom:17px}
+.number{padding:6px 11px;border-radius:99px;color:var(--primary);background:var(--primary-soft);font-size:13px;font-weight:800}
+.instruction{color:var(--muted);font-size:12px;font-weight:700}
+.question-card h2{margin:0 0 24px;font-size:clamp(19px,3vw,27px);line-height:1.3;letter-spacing:-.02em}
+.answers{display:grid;gap:11px}
+.answer{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) 26px;gap:13px;align-items:center;min-height:64px;padding:12px 16px;border:1.5px solid var(--line);border-radius:15px;background:#fff;cursor:pointer;transition:.18s}
+.answer:hover{border-color:#a899ed;transform:translateY(-1px)}
+.answer input{position:absolute;opacity:0}
+.letter{display:grid;width:36px;height:36px;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--muted);background:#f8f9fd;font-size:13px;font-weight:900}
+.answer-text{font-size:15px;font-weight:650}
+.status-icon{font-size:19px;font-weight:900;text-align:center}
+.answer.correct{border-color:#77caaa;background:var(--success-soft);box-shadow:0 0 0 3px rgba(20,122,82,.07)}
+.answer.correct .letter{border-color:var(--success);color:#fff;background:var(--success)}
+.answer.correct .status-icon{color:var(--success)}
+.answer.incorrect{border-color:#e89ba5;background:var(--danger-soft);box-shadow:0 0 0 3px rgba(189,53,69,.06)}
+.answer.incorrect .letter{border-color:var(--danger);color:#fff;background:var(--danger)}
+.answer.incorrect .status-icon{color:var(--danger)}
+.answer.locked{cursor:default}.answer.locked:hover{transform:none}
+.feedback{display:none;margin-top:18px;padding:16px 18px;border-radius:14px}
+.feedback.visible{display:block;animation:reveal .25s ease}
+.feedback.good{border:1px solid #a8dfc9;color:#105e41;background:var(--success-soft)}
+.feedback.bad{border:1px solid #efb6bd;color:#92303c;background:var(--danger-soft)}
+.feedback strong{display:block;margin-bottom:4px;font-size:16px}
+.feedback p{margin:5px 0 0;font-size:14px}
+.correct-line{font-weight:800}
+.autobar{height:4px;margin-top:12px;overflow:hidden;border-radius:99px;background:rgba(32,32,57,.12)}
+.autobar i{display:block;width:100%;height:100%;background:currentColor;transform-origin:left;animation:countdown 1.6s linear forwards}
+.autonote{margin-top:7px;font-size:12px;font-weight:700;opacity:.8}
+@keyframes countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.controls{display:flex;justify-content:space-between;gap:10px;margin-top:27px;padding-top:22px;border-top:1px solid var(--line)}
+.btn{min-height:45px;padding:0 18px;border:1px solid transparent;border-radius:12px;font-weight:800;transition:.18s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:disabled{cursor:not-allowed;opacity:.42}
+.btn-secondary{border-color:var(--line);color:var(--text);background:#fff}
+.btn-primary{color:#fff;background:var(--primary);box-shadow:0 7px 18px rgba(91,59,214,.22)}
+.btn-success{color:#fff;background:var(--success)}
+.notice{display:none;margin-top:15px;padding:12px 14px;border:1px solid #edcf86;border-radius:12px;color:var(--warning);background:var(--warning-soft);font-size:13px;font-weight:700}
+.notice.visible{display:block}
+.hidden{display:none!important}
+.result-card{display:none;grid-column:2;padding:clamp(25px,5vw,50px);text-align:center}
+.result-card.visible{display:block}
+.score-ring{position:relative;display:grid;width:158px;height:158px;margin:auto;place-items:center;border-radius:50%;background:conic-gradient(var(--primary) 0deg,#e9eaf1 0deg)}
+.score-ring::before{position:absolute;width:124px;height:124px;border-radius:50%;background:#fff;content:""}
+.score{position:relative;z-index:1}
+.score strong{display:block;font-size:33px;line-height:1}
+.score span{color:var(--muted);font-size:12px;font-weight:700}
+.result-card h2{margin:22px 0 7px;font-size:29px}
+.result-card>p{max-width:580px;margin:auto;color:var(--muted)}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:660px;margin:27px auto}
+.result-stat{padding:16px;border:1px solid var(--line);border-radius:14px;background:#f8f9fd}
+.result-stat strong{display:block;font-size:24px}
+.result-stat span{color:var(--muted);font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static}.result-card{grid-column:1}.nav{grid-template-columns:repeat(11,1fr);max-height:none}}
+@media(max-width:540px){.nav{grid-template-columns:repeat(7,1fr)}.facts{display:grid;grid-template-columns:repeat(3,1fr)}.fact{min-width:0;padding:9px 5px}.meta,.controls{align-items:stretch;flex-direction:column}.answer{grid-template-columns:34px minmax(0,1fr) 22px;padding:11px}.letter{width:32px;height:32px}.controls .btn{width:100%}.result-stats{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="brand">
-        <div class="logo">Ф</div>
-        <div>
-          Философия тесті
-          <small>Жауап бірден тексеріліп, келесі сұрақ өзі ашылады</small>
-        </div>
-      </div>
+<header><div class="container">
+  <div class="brand">
+    <div class="logo">Ф</div>
+    <div>Философия тесті<small>Сұрақтар мен нұсқалар әр ашқан сайын араласады</small></div>
+  </div>
+</div></header>
+
+<section class="hero" id="hero"><div class="container">
+  <h1>Философия бойынша тест</h1>
+  <p>Нұсқаны таңдаңыз — дұрыс жауап жасыл, қате жауап қызыл болып көрінеді, 1,6 секундтан соң келесі сұрақ өзі ашылады. Әр кірген сайын сұрақтардың реті де, жауап нұсқаларының реті де өзгереді.</p>
+  <div class="facts">
+    <div class="fact"><strong id="factQuestions">0</strong><span>сұрақ</span></div>
+    <div class="fact"><strong id="factPoints">0</strong><span>жалпы балл</span></div>
+    <div class="fact"><strong>1,6 сек</strong><span>автоауысу</span></div>
+  </div>
+</div></section>
+
+<main class="container layout" id="quizArea">
+  <aside class="sidebar" id="sidebar">
+    <h2>Тест барысы</h2>
+    <p>Нөмірді басып, қажетті сұраққа өтіңіз.</p>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text"><span id="progressLabel">0 / 0</span><span id="progressPercent">0%</span></div>
+    <div class="nav" id="questionNav"></div>
+    <button class="btn btn-secondary shuffle-btn" id="shuffleButton" type="button">Жаңа ретпен бастау</button>
+  </aside>
+
+  <section class="question-card" id="questionCard">
+    <div class="meta">
+      <span class="number" id="questionNumber">1-сұрақ</span>
+      <span class="instruction">Бір жауапты таңдаңыз</span>
     </div>
-  </header>
-
-  <section class="hero" id="hero">
-    <div class="container">
-      <h1>Философия бойынша тест</h1>
-      <p>Нұсқаны таңдаңыз: дұрыс жауап жасыл, қате жауап қызыл болып көрсетіледі, содан соң сайт келесі сұраққа автоматты өтеді.</p>
-
-      <div class="facts">
-        <div class="fact">
-          <strong>25</strong>
-          <span>сұрақ</span>
-        </div>
-        <div class="fact">
-          <strong>100</strong>
-          <span>жалпы балл</span>
-        </div>
-        <div class="fact">
-          <strong>Авто</strong>
-          <span>келесі сұрақ</span>
-        </div>
-      </div>
+    <h2 id="questionTitle"></h2>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="notice" id="notice">Нәтижені көру үшін барлық сұраққа жауап беріңіз.</div>
+    <div class="controls">
+      <button class="btn btn-secondary" id="prevButton" type="button">← Алдыңғы</button>
+      <button class="btn btn-primary" id="nextButton" type="button">Келесі →</button>
+      <button class="btn btn-success hidden" id="submitButton" type="button">Нәтижені шығару</button>
     </div>
   </section>
 
-  <main class="container layout" id="quizArea">
-    <aside class="sidebar" id="sidebar">
-      <h2>Тест барысы</h2>
-      <p>Нөмірді басып, қажетті сұраққа өтіңіз.</p>
-
-      <div class="progress">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-
-      <div class="progress-text">
-        <span id="progressLabel">0 / 25</span>
-        <span id="progressPercent">0%</span>
-      </div>
-
-      <div class="nav" id="questionNav"></div>
-    </aside>
-
-    <section class="question-card" id="questionCard">
-      <div class="meta">
-        <span class="number" id="questionNumber">1-сұрақ</span>
-        <span class="instruction">Бір жауапты таңдаңыз</span>
-      </div>
-
-      <h2 id="questionTitle"></h2>
-      <div class="answers" id="answers"></div>
-      <div class="feedback" id="feedback"></div>
-
-      <div class="notice" id="notice">
-        Нәтижені көру үшін барлық сұраққа жауап беріңіз.
-      </div>
-
-      <div class="controls">
-        <button class="btn btn-secondary" id="prevButton" type="button">← Алдыңғы</button>
-        <button class="btn btn-primary" id="nextButton" type="button">Келесі →</button>
-        <button class="btn btn-success hidden" id="submitButton" type="button">Нәтижені шығару</button>
-      </div>
-    </section>
-
-    <section class="result-card" id="resultCard">
-      <div class="score-ring" id="scoreRing">
-        <div class="score">
-          <strong id="scorePercent">0%</strong>
-          <span id="scorePoints">0 / 100 балл</span>
-        </div>
-      </div>
-
-      <h2 id="resultTitle">Тест аяқталды</h2>
-      <p id="resultMessage"></p>
-
-      <div class="result-stats">
-        <div class="result-stat">
-          <strong id="correctCount">0</strong>
-          <span>дұрыс жауап</span>
-        </div>
-        <div class="result-stat">
-          <strong id="incorrectCount">0</strong>
-          <span>қате жауап</span>
-        </div>
-        <div class="result-stat">
-          <strong id="finalPercent">0%</strong>
-          <span>нәтиже</span>
-        </div>
-      </div>
-
-      <button class="btn btn-primary" id="restartButton" type="button">Тестті қайта бастау</button>
-    </section>
-  </main>
-
-  <script>
-    const questions = [
-      {
-        q: "«Тарих саясатты жасайды», – деп тұжырымдаған кім?",
-        o: ["Кампанелла", "Руссо", "Ленин", "Гоббс", "Макиавелли"],
-        a: 4,
-        e: "Берілген нұсқалардың ішінде бұл тұжырым Макиавеллидің саяси көзқарастарымен байланыстырылады."
-      },
-      {
-        q: "Қайта өрлеу дәуірінің ерекшелігіне жатпайтыны қайсысы?",
-        o: ["Гелиоцентризм", "Пантеизм", "Психоанализ", "Гуманизм", "Утопизм"],
-        a: 2,
-        e: "Психоанализ XIX ғасырдың соңы мен XX ғасырдың басында қалыптасты."
-      },
-      {
-        q: "Ведаларды аяқтайтын ең соңғы және философиялық бөлімі:",
-        o: ["Самхиттер", "Араньяктар", "Веда", "Кшатрилер", "Упанишадтар"],
-        a: 4,
-        e: "Упанишадтар Ведалардың қорытынды философиялық бөлімі болып саналады."
-      },
-      {
-        q: "Ренессанс философиясының маңызды белгісі:",
-        o: ["Атеизм", "Социоцентризм", "Теологизм", "Антропоцентризм", "Космоцентризм"],
-        a: 3,
-        e: "Ренессанс философиясы адамды басты орынға қойған антропоцентризммен сипатталады."
-      },
-      {
-        q: "Аксиология бұл:",
-        o: [
-          "Құндылықтар туралы ілім",
-          "Қарама-қарсы екі түпнегіздің теңдігін жариялайтын ілім",
-          "Қайшылық туралы философиялық тәсіл",
-          "Барлық тіршілікті жаратқан шығармашылық бастама",
-          "Идеяны немесе рухты алғашқы орынға қоятын бағыт"
-        ],
-        a: 0,
-        e: "Аксиология құндылықтардың табиғатын, түрлерін және маңызын зерттейді."
-      },
-      {
-        q: "«Өмір сүргендіктен ойлаймын» деген философиялық пайымдау кімге қатысты?",
-        o: ["Сократ", "Паскаль", "Декарт", "Аристотель", "Спиноза"],
-        a: 1,
-        e: "Тесттегі дұрыс жауап ретінде Блез Паскаль берілген."
-      },
-      {
-        q: "Материализм мен идеализм арасындағы пікірталастан бас тартып, ғылыми білімге бет бұруды ұсынған бағыт:",
-        o: ["Марксизм", "Экзистенциализм", "Позитивизм", "Иррационализм", "Герменевтика"],
-        a: 2,
-        e: "Позитивизм білімді ғылыми тәжірибе мен нақты деректерге негіздеуді талап етеді."
-      },
-      {
-        q: "Физикалық әлемнен тыс жатқан «сезімнен жоғары» әлемді зерттейтін ілім:",
-        o: ["Онтология", "Метафизика", "Диалектика", "Теоцентризм", "Натурфилософия"],
-        a: 1,
-        e: "Метафизика болмыстың тәжірибеден тыс түпкі негіздерін зерттейді."
-      },
-      {
-        q: "Батыс Еуропа тарих философиясы шын мәнісінде кімнен басталады?",
-        o: ["Ламетриден", "Дидродан", "Вольтерден", "Руссодан", "Гоббстан"],
-        a: 2,
-        e: "Тарих философиясының басталуы және осы атаудың қолданысы Вольтермен байланысты."
-      },
-      {
-        q: "Кратилдің ұстазы кім?",
-        o: ["Сюнь Цзы", "Хайдеггер", "Гераклит", "Аматэрасу", "Рамакришна"],
-        a: 2,
-        e: "Кратил Гераклиттің дүниенің үздіксіз өзгеруі туралы ілімін жалғастырған."
-      },
-      {
-        q: "Философияны заттардың себептері мен принциптерін тану ғылымы деп түсіндірген ойшыл:",
-        o: ["Платон", "Бэкон", "Диоген", "Декарт", "Аристотель"],
-        a: 4,
-        e: "Аристотель философияны алғашқы себептер мен бастамаларды зерттейтін ғылым деп санады."
-      },
-      {
-        q: "Конфуций философиясындағы «есімдерді өзгерту» нені білдіреді?",
-        o: [
-          "Жеке адамдарды тәрбиелеуді",
-          "Шындықты түзеуді",
-          "Атын ауыстыруды",
-          "Діни мәтіндерді аударуды",
-          "Мұндай ұғым Конфуцийде жоқ"
-        ],
-        a: 1,
-        e: "Есімдерді түзеу атаулардың шындыққа және қоғамдық міндеттерге сәйкес болуын білдіреді."
-      },
-      {
-        q: "Абсолют бұл:",
-        o: [
-          "Әлемнің түпнегізі мен алғашқы бастамасын, толық жетілген болмысын білдіретін категория",
-          "Сананы алғашқы орынға қоятын философиялық бағыт",
-          "Қайшылықты тұжырымдайтын философиялық тәсіл",
-          "Барлық тіршілікті жаратқан шығармашылық бастама",
-          "Қарама-қарсы екі түпнегіздің теңдігін жариялайтын ілім"
-        ],
-        a: 0,
-        e: "Абсолют тәуелсіз, шартсыз және толыққанды жетілген болмысты білдіреді."
-      },
-      {
-        q: "Антикалық философиядан әл-Фараби қабылдаған маңызды дәстүрдің атауы:",
-        o: ["Идеализм", "Материализм", "Гилозоизм", "Перипатетизм", "Мистицизм"],
-        a: 3,
-        e: "Әл-Фараби Аристотель ілімін жалғастырған шығыстық перипатетизм өкілі болды."
-      },
-      {
-        q: "Фетишизм дегеніміз:",
-        o: [
-          "Әртүрлі заттарға және табиғат құбылыстарына табыну",
-          "Араласқан, бөлінбеген деген мағына",
-          "Өз тегін белгілі бір жануармен байланыстырып, соған табыну",
-          "Даналыққа құштарлық",
-          "Аңдар мен жануарларға қасиет беру"
-        ],
-        a: 0,
-        e: "Фетишизм белгілі бір затта табиғаттан тыс күш бар деп сенуді білдіреді."
-      },
-      {
-        q: "Логика бұл:",
-        o: [
-          "Ойдың дұрыс жұмыс істеуі туралы жалпы түсінік",
-          "Танымның субъектісі, объектісі және ақиқат туралы ілім",
-          "Дұрыс ойлау, пайымдау, қорытынды жасау және дәлелдеу туралы ілім",
-          "Жалпы дүние туралы ілім",
-          "Адам туралы ілім"
-        ],
-        a: 2,
-        e: "Логика дұрыс ойлаудың формалары мен заңдарын зерттейді."
-      },
-      {
-        q: "Танымның мәнін түсіндіру үшін үңгір туралы мифті қолданған ойшыл:",
-        o: ["Кант", "Ницше", "Маркс", "Платон", "Шопенгауэр"],
-        a: 3,
-        e: "Платонның үңгір аллегориясы көрініс пен шынайы білімнің айырмасын түсіндіреді."
-      },
-      {
-        q: "Будданың «төрт ізгі ақиқатының» ішінде жоқ тұжырым:",
-        o: [
-          "Азаптану бар",
-          "Азаптанудан босану бар",
-          "Азаптанудың себебі бар",
-          "Азаптанудан құтылуға болмайды",
-          "Азаптанудан босануға апаратын жол бар"
-        ],
-        a: 3,
-        e: "Буддизм бойынша азаптан құтылуға болады және оған апаратын арнайы жол бар."
-      },
-      {
-        q: "Веда жүйесінен тыс өзіндік материализмін қалыптастырған мектеп:",
-        o: ["Хатха-йога", "Пратьяхара", "Дхьяна", "Дхарана", "Чарвака-локаята"],
-        a: 4,
-        e: "Чарвака-локаята Ведалардың беделін мойындамаған материалистік мектеп болды."
-      },
-      {
-        q: "Қоғамдық сананың формасына жатпайтын ұғымды көрсетіңіз:",
-        o: ["Дін", "Философия", "Ақиқат", "Құқық", "Мораль"],
-        a: 2,
-        e: "Ақиқат қоғамдық сананың жеке формасы емес, танымның сипаты немесе нәтижесі."
-      },
-      {
-        q: "Категориялық императивтің авторы кім?",
-        o: ["Г. Гегель", "Ф. Бэкон", "О. Конт", "И. Кант", "Ф. Фихте"],
-        a: 3,
-        e: "Категориялық императивті моральдық қағида ретінде Иммануил Кант тұжырымдады."
-      },
-      {
-        q: "Құдайды философияның орталық мәселесі ретінде қарастыратын термин:",
-        o: ["Креационизм", "Патристика", "Теоцентризм", "Схоластика", "Апологетика"],
-        a: 2,
-        e: "Теоцентризм Құдайды дүниетанымның және философиялық пайымдаудың орталығына қояды."
-      },
-      {
-        q: "Майевтика бұл:",
-        o: [
-          "Өмірдің мәнін түсіну тәсілі",
-          "Өз бетімен ақиқатты табуға үйрету тәсілі",
-          "Дұрыс жол табу тәсілі",
-          "Шынайы болу",
-          "Жылдам жетістікке жету тәсілі"
-        ],
-        a: 1,
-        e: "Сократтың майевтикасы сұрақтар арқылы адамның ақиқатты өз бетінше табуына көмектеседі."
-      },
-      {
-        q: "Николай Кузанский тұжырымдаған мәселе:",
-        o: [
-          "Ноэзис пен ноэма",
-          "Танатос пен эрос",
-          "Субстанция мен акциденция",
-          "Минимум мен максимум",
-          "Базис пен қондырма"
-        ],
-        a: 3,
-        e: "Николай Кузанский максимум мен минимумның сәйкестігі туралы идеяны дамытты."
-      },
-      {
-        q: "Философияның басты сұрағы:",
-        o: [
-          "Жаңалық ашу",
-          "Диалектика мен метафизика мәселелері",
-          "Мифология, дін және философияның арақатынасы",
-          "Ғылым мен діннің арақатынасын зерттеу",
-          "Ойлаудың болмысқа және болмыстың ойлауға қатынасы"
-        ],
-        a: 4,
-        e: "Философияның негізгі мәселесі ойлау мен болмыстың, сана мен материяның арақатынасына қатысты."
-      }
-    ];
-
-    const AUTO_DELAY = 1100;
-
-    let current = 0;
-    let answers = new Array(questions.length).fill(null);
-    let autoTimer = null;
-
-    const questionTitle = document.getElementById("questionTitle");
-    const questionNumber = document.getElementById("questionNumber");
-    const answersBox = document.getElementById("answers");
-    const feedback = document.getElementById("feedback");
-    const nav = document.getElementById("questionNav");
-    const prevButton = document.getElementById("prevButton");
-    const nextButton = document.getElementById("nextButton");
-    const submitButton = document.getElementById("submitButton");
-    const notice = document.getElementById("notice");
-    const questionCard = document.getElementById("questionCard");
-
-    function cancelAuto() {
-      if (autoTimer) {
-        clearTimeout(autoTimer);
-        autoTimer = null;
-      }
-    }
-
-    function render(options) {
-      const settings = options || {};
-      const item = questions[current];
-      const selected = answers[current];
-
-      questionNumber.textContent = `${current + 1}-сұрақ`;
-      questionTitle.textContent = item.q;
-      answersBox.innerHTML = "";
-
-      item.o.forEach((option, index) => {
-        const label = document.createElement("label");
-        label.className = "answer";
-
-        if (selected !== null) {
-          label.classList.add("locked");
-
-          if (index === item.a) {
-            label.classList.add("correct");
-          } else if (index === selected) {
-            label.classList.add("incorrect");
-          }
-        }
-
-        const input = document.createElement("input");
-        input.type = "radio";
-        input.name = `q-${current}`;
-        input.disabled = selected !== null;
-        input.checked = selected === index;
-
-        const letter = document.createElement("span");
-        letter.className = "letter";
-        letter.textContent = String.fromCharCode(65 + index);
-
-        const text = document.createElement("span");
-        text.className = "answer-text";
-        text.textContent = option;
-
-        const icon = document.createElement("span");
-        icon.className = "status-icon";
-
-        if (selected !== null && index === item.a) {
-          icon.textContent = "✓";
-        } else if (selected !== null && index === selected && selected !== item.a) {
-          icon.textContent = "×";
-        }
-
-        input.addEventListener("change", () => selectAnswer(index));
-
-        label.append(input, letter, text, icon);
-        answersBox.appendChild(label);
-      });
-
-      showFeedback(settings.auto === true);
-      prevButton.disabled = current === 0;
-
-      const last = current === questions.length - 1;
-      nextButton.classList.toggle("hidden", last);
-      submitButton.classList.toggle("hidden", !last);
-
-      renderNav();
-      updateProgress();
-    }
-
-    function selectAnswer(index) {
-      if (answers[current] !== null) return;
-
-      answers[current] = index;
-      notice.classList.remove("visible");
-      render({ auto: true });
-
-      cancelAuto();
-      autoTimer = setTimeout(() => {
-        autoTimer = null;
-
-        if (current < questions.length - 1) {
-          current++;
-          render();
-          questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else {
-          showResults();
-        }
-      }, AUTO_DELAY);
-    }
-
-    function showFeedback(withCountdown) {
-      const selected = answers[current];
-      const item = questions[current];
-
-      feedback.className = "feedback";
-      feedback.innerHTML = "";
-
-      if (selected === null) return;
-
-      const correct = selected === item.a;
-      feedback.classList.add("visible", correct ? "good" : "bad");
-
-      const title = document.createElement("strong");
-      title.textContent = correct ? "✓ Дұрыс жауап!" : "× Қате жауап";
-
-      const correctLine = document.createElement("p");
-      correctLine.className = "correct-line";
-      correctLine.textContent = `Дұрыс жауап: ${item.o[item.a]}`;
-
-      const explanation = document.createElement("p");
-      explanation.textContent = item.e;
-
-      feedback.append(title, correctLine, explanation);
-
-      if (withCountdown) {
-        const note = document.createElement("div");
-        note.className = "autonote";
-        note.textContent = current < questions.length - 1
-          ? "Келесі сұраққа өтіп жатырмыз…"
-          : "Нәтиже дайындалып жатыр…";
-
-        const bar = document.createElement("div");
-        bar.className = "autobar";
-        bar.innerHTML = "<i></i>";
-
-        feedback.append(note, bar);
-      }
-    }
-
-    function renderNav() {
-      nav.innerHTML = "";
-
-      questions.forEach((item, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = index + 1;
-
-        if (answers[index] !== null) {
-          button.classList.add(answers[index] === item.a ? "answered" : "wrong");
-        }
-
-        if (index === current) button.classList.add("current");
-
-        button.addEventListener("click", () => {
-          cancelAuto();
-          current = index;
-          notice.classList.remove("visible");
-          render();
-          questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-
-        nav.appendChild(button);
-      });
-    }
-
-    function updateProgress() {
-      const count = answers.filter(answer => answer !== null).length;
-      const percent = Math.round(count / questions.length * 100);
-
-      document.getElementById("progressFill").style.width = `${percent}%`;
-      document.getElementById("progressLabel").textContent = `${count} / ${questions.length}`;
-      document.getElementById("progressPercent").textContent = `${percent}%`;
-    }
-
-    function showResults() {
-      cancelAuto();
-
-      const firstEmpty = answers.findIndex(answer => answer === null);
-
-      if (firstEmpty !== -1) {
-        current = firstEmpty;
-        render();
-        notice.classList.add("visible");
-        questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
-
-      const correct = answers.reduce(
-        (sum, answer, index) => sum + (answer === questions[index].a ? 1 : 0),
-        0
-      );
-
-      const incorrect = questions.length - correct;
-      const percent = Math.round(correct / questions.length * 100);
-      const points = correct * 4;
-      const degrees = percent * 3.6;
-
-      questionCard.classList.add("hidden");
-      document.getElementById("sidebar").classList.add("hidden");
-      document.getElementById("hero").classList.add("hidden");
-      document.getElementById("resultCard").classList.add("visible");
-
-      document.getElementById("scoreRing").style.background =
-        `conic-gradient(var(--primary) 0deg ${degrees}deg, #e9eaf1 ${degrees}deg 360deg)`;
-
-      document.getElementById("scorePercent").textContent = `${percent}%`;
-      document.getElementById("scorePoints").textContent = `${points} / 100 балл`;
-      document.getElementById("correctCount").textContent = correct;
-      document.getElementById("incorrectCount").textContent = incorrect;
-      document.getElementById("finalPercent").textContent = `${percent}%`;
-
-      const title = document.getElementById("resultTitle");
-      const message = document.getElementById("resultMessage");
-
-      if (percent >= 90) {
-        title.textContent = "Өте жақсы нәтиже!";
-        message.textContent = "Философия тақырыптарын өте жақсы меңгергенсіз.";
-      } else if (percent >= 75) {
-        title.textContent = "Жақсы нәтиже!";
-        message.textContent = "Негізгі тақырыптарды жақсы білесіз.";
-      } else if (percent >= 50) {
-        title.textContent = "Орташа нәтиже";
-        message.textContent = "Кейбір тақырыптарды қайта қарастырған дұрыс.";
-      } else {
-        title.textContent = "Қайталау қажет";
-        message.textContent = "Түсіндірмелерді оқып, тестті қайта орындап көріңіз.";
-      }
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function restart() {
-      cancelAuto();
-      current = 0;
-      answers = new Array(questions.length).fill(null);
-
-      document.getElementById("resultCard").classList.remove("visible");
-      questionCard.classList.remove("hidden");
-      document.getElementById("sidebar").classList.remove("hidden");
-      document.getElementById("hero").classList.remove("hidden");
-      notice.classList.remove("visible");
-
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    prevButton.addEventListener("click", () => {
-      cancelAuto();
-
-      if (current > 0) {
-        current--;
-        notice.classList.remove("visible");
-        render();
-      }
-    });
-
-    nextButton.addEventListener("click", () => {
-      cancelAuto();
-
-      if (current < questions.length - 1) {
-        current++;
-        notice.classList.remove("visible");
-        render();
-      }
-    });
-
-    submitButton.addEventListener("click", showResults);
-    document.getElementById("restartButton").addEventListener("click", restart);
-
-    render();
-  </script>
+  <section class="result-card" id="resultCard">
+    <div class="score-ring" id="scoreRing">
+      <div class="score"><strong id="scorePercent">0%</strong><span id="scorePoints">0 балл</span></div>
+    </div>
+    <h2 id="resultTitle">Тест аяқталды</h2>
+    <p id="resultMessage"></p>
+    <div class="result-stats">
+      <div class="result-stat"><strong id="correctCount">0</strong><span>дұрыс жауап</span></div>
+      <div class="result-stat"><strong id="incorrectCount">0</strong><span>қате жауап</span></div>
+      <div class="result-stat"><strong id="finalPercent">0%</strong><span>нәтиже</span></div>
+    </div>
+    <button class="btn btn-primary" id="restartButton" type="button">Тестті қайта бастау (жаңа ретпен)</button>
+  </section>
+</main>
+
+<script>
+const bank = [
+  {q:"«Тарих саясатты жасайды», – деп тұжырымдаған кім?",o:["Кампанелла","Руссо","Ленин","Гоббс","Макиавелли"],a:"Макиавелли",e:"Берілген нұсқалардың ішінде бұл тұжырым Макиавеллидің саяси көзқарастарымен байланыстырылады."},
+  {q:"Қайта өрлеу дәуірінің ерекшелігіне жатпайтыны қайсысы?",o:["Гелиоцентризм","Пантеизм","Психоанализ","Гуманизм","Утопизм"],a:"Психоанализ",e:"Психоанализ XIX ғасырдың соңы мен XX ғасырдың басында қалыптасты."},
+  {q:"Ведаларды аяқтайтын ең соңғы және философиялық бөлімі:",o:["Самхиттер","Араньяктар","Веда","Кшатрилер","Упанишадтар"],a:"Упанишадтар",e:"Упанишадтар Ведалардың қорытынды философиялық бөлімі болып саналады."},
+  {q:"Ренессанс философиясының маңызды белгісі:",o:["Атеизм","Социоцентризм","Теологизм","Антропоцентризм","Космоцентризм"],a:"Антропоцентризм",e:"Ренессанс философиясы адамды басты орынға қойған антропоцентризммен сипатталады."},
+  {q:"Аксиология бұл:",o:["Құндылықтар туралы ілім","Қарама-қарсы екі түпнегіздің теңдігін жариялайтын ілім","Қайшылық туралы философиялық тәсіл","Барлық тіршілікті жаратқан шығармашылық бастама","Идеяны немесе рухты алғашқы орынға қоятын бағыт"],a:"Құндылықтар туралы ілім",e:"Аксиология құндылықтардың табиғатын, түрлерін және маңызын зерттейді."},
+  {q:"«Өмір сүргендіктен ойлаймын» деген философиялық пайымдау кімге қатысты?",o:["Сократ","Паскаль","Декарт","Аристотель","Спиноза"],a:"Паскаль",e:"Тесттегі дұрыс жауап ретінде Блез Паскаль берілген."},
+  {q:"Материализм мен идеализм арасындағы пікірталастан бас тартып, ғылыми білімге бет бұруды ұсынған бағыт:",o:["Марксизм","Экзистенциализм","Позитивизм","Иррационализм","Герменевтика"],a:"Позитивизм",e:"Позитивизм білімді ғылыми тәжірибе мен нақты деректерге негіздеуді талап етеді."},
+  {q:"Физикалық әлемнен тыс жатқан «сезімнен жоғары» әлемді зерттейтін ілім:",o:["Онтология","Метафизика","Диалектика","Теоцентризм","Натурфилософия"],a:"Метафизика",e:"Метафизика болмыстың тәжірибеден тыс түпкі негіздерін зерттейді."},
+  {q:"Батыс Еуропа тарих философиясы шын мәнісінде кімнен басталады?",o:["Ламетриден","Дидродан","Вольтерден","Руссодан","Гоббстан"],a:"Вольтерден",e:"«Тарих философиясы» терминін алғаш ғылыми айналымға енгізген Вольтер."},
+  {q:"Кратилдің ұстазы кім?",o:["Сюнь Цзы","Хайдеггер","Гераклит","Аматэрасу","Рамакришна"],a:"Гераклит",e:"Кратил Гераклиттің дүниенің үздіксіз өзгеруі туралы ілімін жалғастырған."},
+  {q:"Философияны заттардың себептері мен принциптерін тану ғылымы деп түсіндірген ойшыл:",o:["Платон","Бэкон","Диоген","Декарт","Аристотель"],a:"Аристотель",e:"Аристотель философияны алғашқы себептер мен бастамаларды зерттейтін ғылым деп санады."},
+  {q:"Конфуций философиясындағы «есімдерді өзгерту» нені білдіреді?",o:["Жеке адамдарды тәрбиелеуді","Шындықты түзеуді","Атын ауыстыруды","Діни мәтіндерді аударуды","Мұндай ұғым Конфуцийде жоқ"],a:"Шындықты түзеуді",e:"Чжэн мин қағидасы атаулардың шындыққа және қоғамдық рөлдерге сәйкес болуын білдіреді."},
+  {q:"Абсолют бұл:",o:["Әлемнің түпнегізі мен алғашқы бастамасын, толық жетілген болмысын білдіретін категория","Сананы алғашқы орынға қоятын философиялық бағыт","Қайшылықты тұжырымдайтын философиялық тәсіл","Барлық тіршілікті жаратқан шығармашылық бастама","Қарама-қарсы екі түпнегіздің теңдігін жариялайтын ілім"],a:"Әлемнің түпнегізі мен алғашқы бастамасын, толық жетілген болмысын білдіретін категория",e:"Абсолют тәуелсіз, шартсыз және толыққанды жетілген болмысты білдіреді."},
+  {q:"Антикалық философиядан әл-Фараби қабылдаған маңызды дәстүрдің атауы:",o:["Идеализм","Материализм","Гилозоизм","Перипатетизм","Мистицизм"],a:"Перипатетизм",e:"Әл-Фараби Аристотель ілімін жалғастырған шығыстық перипатетизм өкілі болды."},
+  {q:"Фетишизм дегеніміз:",o:["Әртүрлі заттарға және табиғат құбылыстарына табыну","Араласқан, бөлінбеген деген мағына","Өз тегін белгілі бір жануармен байланыстырып, соған табыну","Даналыққа құштарлық","Аңдар мен жануарларға қасиет беру"],a:"Әртүрлі заттарға және табиғат құбылыстарына табыну",e:"Фетишизм белгілі бір затта (амулет, тас) табиғаттан тыс күш бар деп сенуді білдіреді."},
+  {q:"Логика бұл:",o:["Ойдың дұрыс жұмыс істеуі туралы жалпы түсінік","Танымның субъектісі, объектісі және ақиқат туралы ілім","Дұрыс ойлау, пайымдау, қорытынды жасау және дәлелдеу туралы ілім","Жалпы дүние туралы ілім","Адам туралы ілім"],a:"Дұрыс ойлау, пайымдау, қорытынды жасау және дәлелдеу туралы ілім",e:"Логика дұрыс ойлаудың формалары мен заңдарын зерттейді."},
+  {q:"Танымның мәнін түсіндіру үшін үңгір туралы мифті қолданған ойшыл:",o:["Кант","Ницше","Маркс","Платон","Шопенгауэр"],a:"Платон",e:"Платонның «Мемлекет» диалогындағы үңгір аллегориясы көрініс пен шынайы білімнің айырмасын түсіндіреді."},
+  {q:"Будданың «төрт ізгі ақиқатының» ішінде жоқ тұжырым:",o:["Азаптану бар","Азаптанудан босану бар","Азаптанудың себебі бар","Азаптанудан құтылуға болмайды","Азаптанудан босануға апаратын жол бар"],a:"Азаптанудан құтылуға болмайды",e:"Буддизм бойынша азаптан құтылуға болады және оған апаратын арнайы жол бар."},
+  {q:"Веда жүйесінен тыс өзіндік материализмін қалыптастырған мектеп:",o:["Хатха-йога","Пратьяхара","Дхьяна","Дхарана","Чарвака-локаята"],a:"Чарвака-локаята",e:"Чарвака-локаята Ведалардың беделін мойындамаған материалистік мектеп болды."},
+  {q:"Қоғамдық сананың формасына жатпайтын ұғымды көрсетіңіз:",o:["Дін","Философия","Ақиқат","Құқық","Мораль"],a:"Ақиқат",e:"Ақиқат қоғамдық сананың жеке формасы емес, танымның сипаты немесе нәтижесі."},
+  {q:"Категориялық императивтің авторы кім?",o:["Г. Гегель","Ф. Бэкон","О. Конт","И. Кант","Ф. Фихте"],a:"И. Кант",e:"Категориялық императивті моральдық қағида ретінде Иммануил Кант тұжырымдады."},
+  {q:"Құдайды философияның орталық мәселесі ретінде қарастыратын термин:",o:["Креационизм","Патристика","Теоцентризм","Схоластика","Апологетика"],a:"Теоцентризм",e:"Теоцентризм Құдайды дүниетанымның және философиялық пайымдаудың орталығына қояды."},
+  {q:"Майевтика бұл:",o:["Өмірдің мәнін түсіну тәсілі","Өз бетімен ақиқатты табуға үйрету тәсілі","Дұрыс жол табу тәсілі","Шынайы болу","Жылдам жетістікке жету тәсілі"],a:"Өз бетімен ақиқатты табуға үйрету тәсілі",e:"Сократтың майевтикасы сұрақтар арқылы адамның ақиқатты өз бетінше табуына көмектеседі."},
+  {q:"Николай Кузанский тұжырымдаған мәселе:",o:["Ноэзис пен ноэма","Танатос пен эрос","Субстанция мен акциденция","Минимум мен максимум","Базис пен қондырма"],a:"Минимум мен максимум",e:"Николай Кузанский максимум мен минимумның сәйкестігі туралы идеяны дамытты."},
+  {q:"Философияның басты сұрағы:",o:["Жаңалық ашу","Диалектика мен метафизика мәселелері","Мифология, дін және философияның арақатынасы","Ғылым мен діннің арақатынасын зерттеу","Ойлаудың болмысқа және болмыстың ойлауға қатынасы"],a:"Ойлаудың болмысқа және болмыстың ойлауға қатынасы",e:"Философияның негізгі мәселесі ойлау мен болмыстың, сана мен материяның арақатынасына қатысты."},
+  {q:"Маркстің көзқарасы бойынша болмысты материядан тысқары қарауға бола ма?",o:["Болмыс – бұл сезімдік материя","Жоқ","Мүмкін","Болмыс – бұл заттардың көрінісі","Бұндай қатынасты Маркс қарастырған жоқ"],a:"Жоқ",e:"Маркс материалист болғандықтан, болмысты материядан тыс қарастырмайды."},
+  {q:"Экзистенциализмнің негізін салушы, «Немесе-немесе» атты шығарманы жазған:",o:["Жан-Поль Сартр","Карл Ясперс","Гамлет","Серен Кьеркегор","Мартин Хайдеггер"],a:"Серен Кьеркегор",e:"Серен Кьеркегор «Немесе-немесе» еңбегінің авторы, экзистенциализмнің негізін салушы."},
+  {q:"Табиғатқа жан бітіру, оның жаны бар деген ілімнің жалпы атауы:",o:["Гилозоизм","Анархизм","Марксизм","Либерализм","Скотизм"],a:"Гилозоизм",e:"Гилозоизм барлық материяны жанды деп санайды."},
+  {q:"Мифологиялық дүниетанымнан бастау алған үнді философиясы туралы құнды деректерді жеткізген әдеби ескерткіш:",o:["Араньяктар","Ведалар","Самхиттер","Брахмандар","Упанишадтар"],a:"Ведалар",e:"Ведалар ежелгі үнді дүниетанымы туралы ең маңызды әдеби ескерткіш болып саналады."},
+  {q:"Э. Фромм бойынша жеке адамдар қандай мінез-құлық арқылы еркіндіктен құтылуға ұмтылуы мүмкін?",o:["Конформизм","Қоғамдық белсенділік","Саяси белсенділік","Өзін-өзі көрсету","Сыни тұрғыдан ойлау"],a:"Конформизм",e:"«Бостандықтан қашу» еңбегінде Фромм автоматты конформизмді қашудың негізгі механизмдерінің бірі деп атайды."},
+  {q:"Э. Фроммның пікірінше, адамның бостандықтан қашуға ұмтылысының негізгі мотивациясы:",o:["Жазадан қорқу","Оқшауланудан және жалғыздықтан қорқу","Атаққұмарлық","Билік пен бақылауға деген ұмтылыс","Материалдық байлыққа ұмтылу"],a:"Оқшауланудан және жалғыздықтан қорқу",e:"Фромм бойынша адам бостандықпен бірге келетін оқшаулану мен жалғыздықтан қорқып, одан қашуға тырысады."},
+  {q:"Құдайдың әлемді жоқтан жаратқандығы туралы түсінік:",o:["Теогония","Теодицея","Пантеизм","Креационизм","Бұл жерде жоқ"],a:"Креационизм",e:"Креационизм – әлемді Құдай жоқтан жаратты деген ілім."},
+  {q:"Фейербахтың есімін байланыстыруға болады:",o:["Мәңгілік неміс классикалық философиясымен","Неміс классикалық философиясының соңымен","Бастапқы неміс классикалық философиясымен","Неміс классикалық философиясының шыңымен","Неміс классикалық философиясының ортасымен"],a:"Неміс классикалық философиясының соңымен",e:"Людвиг Фейербах неміс классикалық философиясының соңғы өкілі болып саналады."},
+  {q:"Себептілік қағидасын қолдаған, оны өзінің негізгі идеясы ретінде көрсеткен ойшыл:",o:["Спиноза","Бэкон","Беркли","Ламетри","Юм"],a:"Спиноза",e:"Спиноза себептілікті өз жүйесінің негізіне қойды, ал Юм себептіліктің объективтілігіне күмән келтірді."},
+  {q:"«Әлем қандай заңдылықтар негізінде дамиды» деген мәселеге жауап беретін философиялық бағыттар:",o:["Диалектика және метафизика","Материализм және идеализм","Рационализм және иррационализм","Аксиология және гедонизм","Космоцентризм және натурфилософия"],a:"Диалектика және метафизика",e:"Диалектика мен метафизика әлемнің дамуын түсіндірудің екі қарама-қарсы тәсілі."},
+  {q:"Дүниетанымның қандай тарихи типтерін бөліп қарастыруға болады?",o:["Әдебиет, философия, ғылым","Мифология, ғылым","Метафизикалық, діни, позитивтік","Эпос, пафос, логос","Мифология, дін, философия"],a:"Мифология, дін, философия",e:"Дүниетанымның тарихи типтері: мифология, дін және философия."},
+  {q:"Жанның жаңа өмірдегі тағдырын анықтайтын үнді философиясындағы сансара заңы:",o:["Атман","Сансара","Мокша","Шудра","Карма"],a:"Карма",e:"Карма заңы бойынша адамның іс-әрекеті оның келесі өмірдегі тағдырын анықтайды."},
+  {q:"Әділеттілік пен қайырымдылық, парыз, бақыт туралы ілім:",o:["Этика","Гносеология","Әлеуметтік философия","Эпистемология","Эстетика"],a:"Этика",e:"Этика мораль, әділеттілік, парыз және бақыт мәселелерін зерттейді."},
+  {q:"Антика дәуіріндегі гелиоцентристік идеяның бастаушысы кім?",o:["Зенон","Анаксимен","Аристарх","Платон","Диоген"],a:"Аристарх",e:"Самостық Аристарх Жер Күнді айналады деген идеяны алғаш ұсынған."},
+  {q:"Зенонның апориясы қалай аталады?",o:["Ахилл және тасбақалар","Ахилл және ниндзя тасбақасы","Ахиллдің тасбақасы","Ахилл","Ахилл және тасбақа"],a:"Ахилл және тасбақа",e:"Зенонның әйгілі апориясы «Ахилл және тасбақа» деп аталады."},
+  {q:"«Адам танымының мүмкіндіктері шектеулі» деп пайымдаған философиялық бағыт:",o:["Агностицизм","Скептицизм","Материализм","Идеализм","Гностицизм"],a:"Агностицизм",e:"Агностицизм әлемді толық танып-білу мүмкіндігін жоққа шығарады."},
+  {q:"Дүниенің жаратылуына негіз болған қытай философиясындағы бес элемент немесе бес стихия:",o:["Сяо","Дао","Корра","Аанг","У-син"],a:"У-син",e:"У-син – бес элемент: су, от, ағаш, металл және жер."},
+  {q:"«Айығу кітабы» еңбегінің авторы:",o:["Иассауи","Әл-Кинди","Ибн Сина","Баласағұн","Омар Хайям"],a:"Ибн Сина",e:"«Китаб аш-Шифа» («Айығу кітабы») – Ибн Синаның негізгі еңбегі."},
+  {q:"Аристотель бойынша философия неден басталады?",o:["Үйренуден","Қорқыныштан","Жаңалық ашудан","Пікірталастан","Таң қалудан"],a:"Таң қалудан",e:"Аристотель бойынша философия таң қалудан басталады."},
+  {q:"Даму жылдамдығы өте жоғары, техниканың шешуші рөл атқаратын қоғам типі:",o:["Ақпараттық қоғам","Индустриалды қоғам","Ашық қоғам","Техногенді қоғам","Жабық қоғам"],a:"Техногенді қоғам",e:"Техногенді қоғамда техника мен технология қоғамдық дамудың шешуші факторына айналады."},
+  {q:"Конфуцийдің этикалық-саяси көзқарастарының мәні неде?",o:["Жаңа мемлекетті құру жолында","Қоғамның әлеуметтік стратификациясын құруда","Шындықтың әлеуметтік мәселелері","Билеушінің идеалды образын жасауда","Қайырымдылық арқылы басқару теориясында"],a:"Қайырымдылық арқылы басқару теориясында",e:"Конфуцийдің негізгі саяси-этикалық идеясы – ізгілік пен қайырымдылық арқылы ел басқару."},
+  {q:"Бэконның таным ерекшеліктерінің бірі:",o:["Схоластиканы сынау","Индуктивтік таным","Бәрі де жатады","Тәжірибені қуаттау","Елестер туралы пікір"],a:"Бәрі де жатады",e:"Фрэнсис Бэкон схоластиканы сынады, индуктивтік әдісті негіздеді, тәжірибені қуаттады және «елестер» туралы ілім жасады."},
+  {q:"Жэнь бұл:",o:["Қатыгездік","Достық, бейбітшілік","Адамгершілік, адамды сүю","Қытай өнері","Заң, тәртіп"],a:"Адамгершілік, адамды сүю",e:"Жэнь – Конфуций философиясындағы адамгершілік, ізгілік және адамды сүю ұғымы."},
+  {q:"Барлық тіршілік ғарышқа және ғарыш заңдарына тәуелді өмір сүреді деп тұжырымдайтын ілім:",o:["Космоцентризм","Плюрализм","Логика","Монизм","Материализм"],a:"Космоцентризм",e:"Космоцентризм дүниені және адам өмірін ғарыш заңдылықтарымен байланыстыра түсіндіреді."},
+  {q:"«Болмыс бар, болмыс емес жоқ» тұжырымын негіздеген кім?",o:["Хабермас","Дильтей","Парменид","Пифагор","Тойнби"],a:"Парменид",e:"Парменид болмыстың бар екенін, ал болмыс еместің жоқ екенін тұжырымдаған."},
+  {q:"Буддизм дін бе, әлде философия ма?",o:["Буддизм философия да, дін де","Философия","Сұрақ дұрыс емес","Бұл ғылым","Дін"],a:"Буддизм философия да, дін де",e:"Буддизмде діни сенім де, философиялық ілім де бар."},
+  {q:"И. Лакатос ғылымның дамуы үшін қандай концепцияны ұсынды?",o:["Ғылыми зерттеу бағдарламаларының бәсекелестігі","Коммуникативті","Интегративті","Әдістемелік анархизм","Ешқандай"],a:"Ғылыми зерттеу бағдарламаларының бәсекелестігі",e:"Имре Лакатос ғылым дамуын ғылыми зерттеу бағдарламаларының бәсекелестігі арқылы түсіндірді."},
+  {q:"Эрих Фроммның «Бостандықтан қашудың» негізгі тезисі:",o:["Бостандық адамды еркіндікке жетелейді","Бостандыққа тек экономикалық өркендеу арқылы қол жеткізуге болады","Бостандық – қоғам насихаттайтын миф","Бостандық оқшаулану мен мазасыздық сезімдеріне әкелуі мүмкін","Еркіндік табиғатынан қалаулы"],a:"Бостандық оқшаулану мен мазасыздық сезімдеріне әкелуі мүмкін",e:"Фромм бойынша бостандық адамға жауапкершілікпен бірге жалғыздық пен мазасыздық сезімін де әкелуі мүмкін."},
+  {q:"Натурфилософия:",o:["Болмыс туралы ілім","Тұтастай табиғат туралы ілім","Адам туралы ілім","Субстанция, құдайылық, абсолют туралы ілім","Жалпы дүние туралы ілім"],a:"Тұтастай табиғат туралы ілім",e:"Натурфилософия табиғатты тұтас құбылыс ретінде қарастыратын философиялық ілім."},
+  {q:"Э. Фроммның пікірінше, авторитаризмнің өркендеуіне ықпал еткен тарихи оқиға:",o:["Неонацизм","Еуропадағы фашизмнің өрлеуі","Қайта Өрлеу дәуірі","Өнеркәсіптік революция","Ағарту"],a:"Еуропадағы фашизмнің өрлеуі",e:"Фромм «Бостандықтан қашу» еңбегінде Еуропадағы фашизмнің өрлеуін адамның еркіндіктен қашуымен байланыстырады."},
+  {q:"Фр. Бэконның басты философиялық еңбегі:",o:["Жаңа Атлантида","Жаңа ғылыми әдіс","Ғылымның жаңа идолы","Жаңа Органон","Ғылымға деген жаңа көзқарас"],a:"Жаңа Органон",e:"Фрэнсис Бэконның негізгі философиялық еңбегі – «Жаңа Органон»."},
+  {q:"Эпикуршылдар іліміндегі маңызды түсінік қайсысы?",o:["Бақыт","Тиімділік","Пайдалылық","Даму","Үйлесімділік"],a:"Бақыт",e:"Эпикур ілімінде ең жоғарғы игілік – бақыт және жан тыныштығы (атараксия)."},
+  {q:"Схоластика бұл:",o:["Универсалилердің шынайы тіршілік етуіне жол бермейтін ілім","Құдай туралы ілім","Дүниенің орталығы ретінде қарастыратын категория","Біле алмайтын болмыс аспектілерін білдіретін термин","Формальды логикалық мәселеге ерекше қызығушылық танытуымен сипатталатын діни философия"],a:"Формальды логикалық мәселеге ерекше қызығушылық танытуымен сипатталатын діни философия",e:"Схоластика – ортағасырлық діни философия, ол логикалық дәлелдеуге сүйенді."},
+  {q:"Фома Аквинскийдің негізгі философиялық шығармасы:",o:["Дәлелдеу жинағы","Құдайды қорғау жинағы","Теология жинағы","Құбыжыққа қарсы жинақтар","Құдай қаласы"],a:"Теология жинағы",e:"Фома Аквинскийдің ең белгілі еңбегі – «Summa Theologiae»."},
+  {q:"Өзгермелі жағдайдағы жүйенің ұлғаюы, күрделенуі және төменнен жоғарыға өрлеуі:",o:["Прогресс","Қозғалыс","Даму","Регресс","Құндылық"],a:"Прогресс",e:"Прогресс – төменнен жоғарыға, қарапайымнан күрделіге қарай өрлеу."},
+  {q:"Аристотель аса маңыз берген категория:",o:["Тіршілік пен өмір","Форма мен материя","Қажеттілік пен кездейсоқтық","Мүмкіндік пен шындық","Бүтін мен бөлшек"],a:"Форма мен материя",e:"Форма мен материя – Аристотель философиясындағы іргелі гилеморфизм ілімінің негізі."},
+  {q:"Дуализмге қарсы шыға отырып, әлем жалғыз түпнегізден жаратылған деп тұжырымдайтын ілім:",o:["Монизм","Синкретизм","Логика","Метафизика","Идеализм"],a:"Монизм",e:"Монизм әлемнің негізінде бір ғана түпнегіз бар деп түсіндіреді."},
+  {q:"Дүниеге көзқарастың ең көне түрі:",o:["Аңыз","Дін","Синкретизм","Мифология","Философия"],a:"Мифология",e:"Мифология – дүниетанымның ең көне тарихи түрі."},
+  {q:"Қауымдық қоғамнан құл иеленушілік қоғамға ауысқан үнді қоғамындағы беделді философиялық ілім:",o:["Вайшьилер","Шудра","Брахманизм","Кшатрилер","Веда"],a:"Брахманизм",e:"Брахманизм ежелгі үнді қоғамындағы беделді діни-философиялық ілімдердің бірі болды."},
+  {q:"Шәкәрімнің негізгі философиялық шығармасының бірі – «Үш…»",o:["Жолдас","Дос","Адасу","Адамгершілік заңдар","Анық"],a:"Анық",e:"«Үш анық» – Шәкәрім Құдайбердіұлының негізгі философиялық шығармаларының бірі."},
+  {q:"Құдайдың жер бетіндегі зұлымдықты жойып жібермейтіндігін ақтап алатын ұстаным:",o:["Теогония","Теоцентризм","Теодицея","Телеология","Теософия"],a:"Теодицея",e:"Теодицея Құдайдың ізгілігі мен әлемдегі зұлымдықтың бар болуын түсіндіруге тырысады."},
+  {q:"Э. Фромм еркіндіктен туындайтын оқшаулану мен мазасыздық сезімін сипаттау үшін қолданған психологиялық термин:",o:["Невроз","Иеліктен шығару","Тепе-теңдік","Аномия","Эгоизм"],a:"Иеліктен шығару",e:"Иеліктен шығару – адамның өзінен және қоғамнан жаттануын білдіреді."},
+  {q:"Лао Цзы философиясындағы басты ұғым:",o:["Аскетизм","Зұлымдыққа күшпен қарсыласу","Медитация","Жол","Дао жолы"],a:"Дао жолы",e:"Лао Цзы философиясында негізгі ұғым – Дао, яғни жол."},
+  {q:"Идеализм бұл:",o:["Екі түпнегіздің теңдігін жариялайтын ілім","Ойлау, оның формалары туралы ілім","Сананы, идеяны, рухты алғашқы орынға қоятын философиялық бағыт","Тіршіліктің дамуын білдіретін ілім","Барлық тіршілікті ғарыш заңдарымен байланыстыратын ілім"],a:"Сананы, идеяны, рухты алғашқы орынға қоятын философиялық бағыт",e:"Идеализм сана, идея немесе рух материядан бұрын тұрады деп санайды."},
+  {q:"«Сяо» ережелері дегеніміз не?",o:["Заң мен биліктің арақатынасы туралы","Адамгершілік туралы","Мәңгі жанның қағидалары туралы","Өмірдің мәні хақындағы","Қайта тірілу жөніндегі қағидаттар"],a:"Адамгершілік туралы",e:"Конфуций іліміндегі сяо – ата-анаға құрмет, перзенттік парыз және адамгершілік қағидасы."},
+  {q:"«Білім – күш» деп тұжырымдаған кім?",o:["Паскаль","Декарт","Спиноза","Р. Бэкон","Фр. Бэкон"],a:"Фр. Бэкон",e:"«Білім – күш» қағидасы Фрэнсис Бэконмен байланысты."},
+  {q:"Софизмнің көрнекті өкілі қайсысы?",o:["Протагор","Аристипп","Диоген","Хрисипп","Аристарх"],a:"Протагор",e:"Протагор – софистердің ең белгілі өкілдерінің бірі."},
+  {q:"Эфестік Гераклит пен Элейлік Зенонның философиялық көзқарастарын не жақындастырады?",o:["Стихиялық идеализм","Стихиялық индивидуализм","Стихиялық диалектика","Стихиялық ғалымдықтары","Стихиялар"],a:"Стихиялық диалектика",e:"Гераклит пен Зенон диалектиканың дамуына әсер етті."},
+  {q:"Сократ құрмет тұтқан ізгі іс:",o:["Өкініш","Әділеттілік","Тыныштық","Құрмет көрсету","Бақыт"],a:"Әділеттілік",e:"Сократ үшін негізгі ізгіліктердің бірі – әділеттілік."},
+  {q:"Көне Үнді халықтарындағы жанның көшіп жүретіндігі туралы түсінік:",o:["Эвдемонизм","Атараксия","Скептицизм","Субстанция","Реинкарнация"],a:"Реинкарнация",e:"Реинкарнация – жанның бір денеден екінші денеге көшуі туралы түсінік."},
+  {q:"Тарихта ең бірінші рет географиялық детерминизмді зерттеген:",o:["Гердер","Кант","Вольтер","Монтескье","Гумилев"],a:"Монтескье",e:"Монтескье «Заңдар рухы туралы» еңбегінде географиялық детерминизмді жүйелі қарастырды."},
+  {q:"«Билікке деген ерік» формасындағы волюнтаризм өкілі:",o:["В. Дильтей","А. Бергсон","Ф. Ницше","С. Кьеркегор","А. Шопенгауэр"],a:"Ф. Ницше",e:"Ницше философиясында «билікке деген ерік» өмірдің негізгі қозғаушы күші."},
+  {q:"Философия терминінің мәні:",o:["Грек тілінен «даналыққа құштарлық»","Латын тілінен «біріктіру, байлау»","Грек тілінен «болмыс туралы ілім»","Грек тілінен «араласқан, бөлінбеген»","Грек тілінен «адамды сүю»"],a:"Грек тілінен «даналыққа құштарлық»",e:"«Философия» грекше phileo – сүю және sophia – даналық сөздерінен шыққан."},
+  {q:"Жүйенің өзіндік даму қабілетінің төмендеуі немесе жойылуы, жүйенің құлдырауы:",o:["Регресс","Культ","Прогресс","Процесс","Даму"],a:"Регресс",e:"Регресс – прогреске қарама-қарсы, жоғарыдан төменге қарай құлдырау."},
+  {q:"Антика дәуірінде философияға алғаш рет болмыс ұғымын енгізген кім?",o:["Гераклит","Аристотель","Парменид","Анаксимандр","Зенон"],a:"Парменид",e:"Элей мектебінің өкілі Парменид болмыс ұғымын философияға алғаш енгізді."},
+  {q:"Әлемдегі барлық тіршіліктің бөлінбейтін бірлігін жариялайтын философиялық бағыт:",o:["Софистика","Субстанция","Онтология","Синкретизм","Метафизика"],a:"Синкретизм",e:"Синкретизм тіршіліктің бөлінбейтін бірлігін білдіреді."},
+  {q:"Адам әрекетінің нәтижесі ғана емес, тарихи қалыптасқан мінез-құлық, этикет нормалары және ойлау деңгейі:",o:["Мәдениет","Өркениет","Ғылым","Философия","Өнер"],a:"Мәдениет",e:"Мәдениет адамның материалдық және рухани әрекетінің, нормалары мен ойлау деңгейінің жиынтығы."},
+  {q:"«Заттар – түйсіктердің комплексі» деп түсінген ойшыл:",o:["Дж. Беркли","Маркс","Д. Юм","Гегель","Платон"],a:"Дж. Беркли",e:"Субъективті идеалист Джордж Беркли заттарды түйсіктердің жиынтығы деп санады."},
+  {q:"Бірінші болып барлық тіршіліктің жер, су, ауа және от деп аталатын төрт стихияның қосындысы екенін айтқан:",o:["Леонид","Гераклид","Сократ","Эмпедокл","Аристотель"],a:"Эмпедокл",e:"Эмпедокл төрт түпнегіз ілімін ұсынды."},
+  {q:"Көркем образдар арқылы адамның дүниетанымын бейнелейтін қоғамдық сана мен таным формасы:",o:["Сана","Ақыл-ой","Өнер","Дін","Философия"],a:"Өнер",e:"Өнер шындықты көркем образдар арқылы бейнелейді."},
+  {q:"Антикалық скептицизмнің көрнекті өкілі:",o:["Демокрит","Энесидем","Софокл","Кратил","Гомер"],a:"Энесидем",e:"Энесидем – Пиррон дәстүрін жалғастырған антикалық скептицизм өкілі."},
+  {q:"Қазақ ағартушыларының басты қарастырған мәселесі:",o:["Телеологизм","Иррационалдық","Метафизикалық","Гуманизм","Материалистік"],a:"Гуманизм",e:"Ш. Уәлиханов, Ы. Алтынсарин, Абай шығармаларында гуманизм, білім мен адамгершілік басты орында."},
+  {q:"Орта ғасыр философиясының ағымдары:",o:["Номинализм – реализм","Теория – практика","Позитивизм – постпозитивизм","Рационализм – солипсизм","Агностицизм – сенсуализм"],a:"Номинализм – реализм",e:"Ортағасырлық универсалийлер туралы дауда номинализм мен реализм қарама-қарсы тұрды."},
+  {q:"Киниктер ұстанған негізгі құндылық:",o:["Материалдық игіліктер","Өнер","Адамгершілік","Әсемдік","Асқақтық"],a:"Адамгершілік",e:"Киниктер материалдық игіліктерден бас тартып, ізгілік пен адамгершілікті басты құндылық санады."},
+  {q:"«Сизиф туралы аңыз» еңбегінде өмірдің абсурд екенін айтқан философ:",o:["А. Камю","А. Шопенгауэр","В. Дильтей","С. Кьеркегор","А. Бергсон"],a:"А. Камю",e:"Альбер Камю «Сизиф туралы аңыз» еңбегінде абсурд философиясын дамытты."},
+  {q:"Маркстің диалектикасының Гегельден айырмашылығы неде?",o:["Ешқандай айырмашылығы жоқ","Ғарыштық философияға жақындығы","Дінге қатынасында","Оның материалистігінде","Оның идеалистігінде"],a:"Оның материалистігінде",e:"Гегель диалектикасы идеалистік, ал Маркс диалектикасы материалистік."},
+  {q:"IX–XII ғасырдағы араб-мұсылман ойшылдарына жатпайтын кім?",o:["А. Яссауи","Ғ. Қараш","Ибн Сина","Ибн Бадж","Әл-Кинди"],a:"Ғ. Қараш",e:"Ғұмар Қараш – XIX ғасырдың соңы мен XX ғасырдың басында өмір сүрген қазақ ойшылы."},
+  {q:"Индивидуалдықты орталық мәселе ретінде көтеретін философиялық кезең:",o:["Рационализм","Ренессанс","Өмір","Конвенционализм","Конформизм"],a:"Ренессанс",e:"Қайта өрлеу дәуірі жеке тұлға мен индивидуалдықты алдыңғы орынға шығарды."},
+  {q:"Фалес… қараған кезде грек құдайлары өмір сүруін тоқтатты, – деп жазды Герцен:",o:["Аспандағы бұлтқа","Гүлдеп тұрған ағашқа","Жерге","Қоршаған адамдарға","Суға"],a:"Суға",e:"Фалес барлық нәрсенің түпнегізін су деп таныды."},
+  {q:"Әл-Фарабиді қалай атады?",o:["Аристотельден кейінгі, екінші ұстаз","Түркілердің екінші философы","Аристотель мектебінің мақтан тұтарлық философы","Араб философы","Аристотельдің ең жақын екінші шәкірті"],a:"Аристотельден кейінгі, екінші ұстаз",e:"Әл-Фараби «екінші ұстаз» деген атпен белгілі."},
+  {q:"Туа біткен идеяларды қуаттаған ойшыл:",o:["Декарт","Гераклит","Локк","Спиноза","Юм"],a:"Декарт",e:"Рене Декарт туа біткен идеялардың бар екенін негіздеген."},
+  {q:"Бір-біріне қарама-қарсы екі түпнегіздің теңдігін жариялайтын философиялық ілім:",o:["Материализм","Диалектика","Идеализм","Дуализм","Абсолют"],a:"Дуализм",e:"Дуализм дүниенің негізінде екі тәуелсіз субстанция бар деп санайды."},
+  {q:"Фр. Бэкон бойынша объективті әлемдегі құбылыстарды тура қабылдауға кедергі жасайтын елестер:",o:["Идеология","Объектілер","Идолдар","Заңдар","Белгілер"],a:"Идолдар",e:"Бэконның «идолдар» ілімі танымдағы кедергілерді (нарық, театр, үңгір, тайпа идолдары) сипаттайды."},
+  {q:"Әлемнің түпнегізі мен алғашқы бастамасын, толыққанды жетілген болмысын білдіретін философиялық категория:",o:["Даму","Құдай","Логос","Абсолют","Болмыс"],a:"Абсолют",e:"Абсолют тәуелсіз, шартсыз және толыққанды жетілген болмысты білдіреді."},
+  {q:"Ортағасыр Еуропа философиясының сипатты белгісі:",o:["Атеизмге бейімділік","Білімсіздік","Антропология","Теоцентризм","Ғылым"],a:"Теоцентризм",e:"Ортағасырлық Еуропа философиясы Құдайды дүниетанымның орталығы ретінде қарастырды."},
+  {q:"Идеализмге қарсы шыға отырып, материяны бірінші орынға қоятын философиялық бағыт:",o:["Космоцентризм","Софистика","Материализм","Метафизика","Онтология"],a:"Материализм",e:"Материализм материяны санадан бұрын тұрады деп санайды."},
+  {q:"Білімді, байлықты, мәдениеттілікті жек көру қай бағытқа тән?",o:["Аристотельшілдерге","Киниктерге","Платоншылдарға","Скептиктерге","Киренаиктерге"],a:"Киниктерге",e:"Киниктер мәдени игіліктер мен байлықты жек көріп, табиғи өмірді ұстанды."},
+  {q:"Әлемнің гелиоцентрлік ілімін негіздеушілер:",o:["Ф. Бэкон, Т. Гоббс, Д. Локк","Аристотель, Платон, Сократ","Н. Макиавелли, Томас Мор, Т. Кампанелла","Н. Коперник, Дж. Бруно, Г. Галилей","Н. Кузанский, Пико делла Мирандолла, Леонардо да Винчи"],a:"Н. Коперник, Дж. Бруно, Г. Галилей",e:"Коперник, Бруно және Галилей гелиоцентристік ілімді ғылыми негіздеді."},
+  {q:"Философиялық концепцияларды идеализм мен материализмге бөлу қандай негіздерде болды?",o:["Болмыс немесе сананың біріншілігі","Универсалдыққа қатынасы","Еркіндікке қатынасы","Конвенция негіздері","Дінге қатынасы"],a:"Болмыс немесе сананың біріншілігі",e:"Материализм мен идеализмнің арасындағы негізгі айырмашылық – не алғашқы: материя ма, сана ма?"},
+  {q:"Кімнің пікірі бойынша әлем идеалдық мәндер мен заттардың, форма мен материяның бірлігі?",o:["Платон ілімі","Кант","Маркс теориясы","Гегель жүйесі","Аристотель ілімі"],a:"Аристотель ілімі",e:"Аристотельдің гилеморфизм ілімі бойынша әрбір зат форма мен материяның ажырамас бірлігінен тұрады."},
+  {q:"Техногенді қоғам сипаты:",o:["Адамның саяси, әлеуметтік және табиғи құқықтарын қамтамасыз етуге бағытталған мемлекеттен тыс қоғамдық қатынастар жүйесі","Қоғамның кез келген саласында техника мен технология шешуші рөл атқаратын қоғам типі","Индустриалды қоғамға дейінгі примитивті (қарапайым) қоғам","Адамды дүниенің орталық мәселесі ретінде қарастыратын философиялық тұжырымдама","Универсумның барлық қасиеттерін сипаттайтын Гегель философиясындағы басты категория"],a:"Қоғамның кез келген саласында техника мен технология шешуші рөл атқаратын қоғам типі",e:"Техногенді қоғамда техника мен технология дамудың басты қозғаушы күші болып табылады."},
+  {q:"Тұтастай тіршіліктің өз заңдылықтары арқылы дамуын білдіретін ілім:",o:["Материализм","Аксиология","Логика","Космоцентризм","Диалектика"],a:"Диалектика",e:"Диалектика дүниенің өз ішкі заңдылықтары мен қайшылықтары арқылы дамуын зерттейді."},
+  {q:"Ортағасырлық философияның бастапқы кезеңі:",o:["Мартир","Схоластика","Аврелий","Ориген","Патристика"],a:"Патристика",e:"Патристика – шіркеу әкелерінің ілімі, ортағасыр философиясының алғашқы кезеңі; одан кейін схоластика келеді."},
+  {q:"Әлем жөніндегі әртүрлі ғылымдардың іргелі білімдерінің синтезінің нәтижесі қалай аталады?",o:["Парадигма","Эклектика","Әлемнің ғылыми теориясы","Білімнің интеграциясы","Ғылыми теория"],a:"Әлемнің ғылыми теориясы",e:"Бұл «әлемнің ғылыми бейнесі» ұғымына сәйкес келеді, тестте осы нұсқа дұрыс деп берілген."},
+  {q:"Стоиктер философиясының негізгі өкілдері:",o:["Зенон, Сенека, Эпиктет","Аристотель, Платон, Сократ","Фалес, Анаксимандр, Анаксимен","Пифагор, Диоген, Евклид","Конфуций, Лао Цзы, Мэн Цзы"],a:"Зенон, Сенека, Эпиктет",e:"Стоицизмнің негізін Китиондық Зенон қалады, Рим кезеңінде Сенека мен Эпиктет дамытты."},
+  {q:"Әлемдегі жеке заттарға табыну мен құрмет тұту түсінігі:",o:["Политеизм","Фетишизм","Магия","Анимизм","Тотемизм"],a:"Фетишизм",e:"Фетишизм – жеке заттарға (амулет, тас) табиғаттан тыс күш телу және оларға табыну."},
+  {q:"Әлемнің материалдық бірлігі принципін дәл тұжырымдаған:",o:["Эйнштейн","Эпиктет","Эмпедокл","Эпикур","Энгельс"],a:"Энгельс",e:"Энгельс «Анти-Дюринг» еңбегінде әлемнің шынайы бірлігі оның материалдығында екенін тұжырымдады."},
+  {q:"Онтологияның негізгі мәселелерін Хайдеггер қай еңбегінде қарастырады?",o:["Болмыс және уақыт","Табиғат болмысы және рух болмысы","Болмыс өмір сүру ретінде","Болмыс","Бар болу мен болу"],a:"Болмыс және уақыт",e:"Мартин Хайдеггердің негізгі еңбегі – «Болмыс және уақыт» (Sein und Zeit, 1927)."},
+  {q:"Спиноза іліміндегі ақырғы себеп не болып табылады?",o:["Форма","Мазмұн","Мән","Субстанция","Акциденция"],a:"Субстанция",e:"Спиноза бойынша субстанция – өзінің өзі себебі (causa sui) болатын біртұтас негіз."},
+  {q:"Гносеологияның негізгі категориясы:",o:["Өлшем","Ақиқат","Субстанция","Норма","Материя"],a:"Ақиқат",e:"Гносеология (таным теориясы) үшін басты категория – ақиқат."},
+  {q:"Көне антикалық дәуірге жатпайтын ағым:",o:["Персонализм","Эвдемонизм","Кинизм","Стоицизм","Скептицизм"],a:"Персонализм",e:"Персонализм XIX–XX ғасырларда қалыптасқан философиялық бағыт."},
+  {q:"XX ғасыр философиясында адам және тіршілік мәселесін қарастырған бағыт:",o:["Экзистенциализм","Неопозитивизм","Герменевтика","Синергетизм","Неогегельяншылдық"],a:"Экзистенциализм",e:"Экзистенциализм адамның өмір сүруі (экзистенция), бостандығы мен жауапкершілігін зерттейді."}
+];
+
+const AUTO_DELAY = 1600;
+const POINTS_PER_QUESTION = 4;
+let questions=[], current=0, answers=[], autoTimer=null;
+const $=id=>document.getElementById(id);
+
+function shuffle(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildQuiz(){
+  questions=shuffle(bank).map(item=>({q:item.q,o:shuffle(item.o),a:item.a,e:item.e}));
+  answers=new Array(questions.length).fill(null);
+  current=0;
+  $("factQuestions").textContent=questions.length;
+  $("factPoints").textContent=questions.length*POINTS_PER_QUESTION;
+}
+
+function isCorrect(qi,oi){return questions[qi].o[oi]===questions[qi].a;}
+function cancelAuto(){if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}}
+
+function render(opts){
+  opts=opts||{};
+  const item=questions[current];
+  const sel=answers[current];
+  $("questionNumber").textContent=`${current+1}-сұрақ / ${questions.length}`;
+  $("questionTitle").textContent=item.q;
+  const box=$("answers");box.innerHTML="";
+  item.o.forEach((opt,idx)=>{
+    const right=opt===item.a;
+    const lbl=document.createElement("label");
+    lbl.className="answer";
+    if(sel!==null){lbl.classList.add("locked");if(right)lbl.classList.add("correct");else if(idx===sel)lbl.classList.add("incorrect");}
+    const inp=document.createElement("input");inp.type="radio";inp.name=`q-${current}`;inp.disabled=sel!==null;inp.checked=sel===idx;
+    const lt=document.createElement("span");lt.className="letter";lt.textContent=String.fromCharCode(65+idx);
+    const tx=document.createElement("span");tx.className="answer-text";tx.textContent=opt;
+    const ic=document.createElement("span");ic.className="status-icon";
+    if(sel!==null&&right)ic.textContent="✓";else if(sel!==null&&idx===sel)ic.textContent="×";
+    inp.addEventListener("change",()=>selectAnswer(idx));
+    lbl.append(inp,lt,tx,ic);box.appendChild(lbl);
+  });
+  showFeedback(opts.auto===true);
+  $("prevButton").disabled=current===0;
+  const last=current===questions.length-1;
+  $("nextButton").classList.toggle("hidden",last);
+  $("submitButton").classList.toggle("hidden",!last);
+  renderNav();updateProgress();
+}
+
+function nextUnanswered(){
+  for(let i=current+1;i<questions.length;i++)if(answers[i]===null)return i;
+  for(let i=0;i<current;i++)if(answers[i]===null)return i;
+  return -1;
+}
+
+function selectAnswer(idx){
+  if(answers[current]!==null)return;
+  answers[current]=idx;
+  $("notice").classList.remove("visible");
+  render({auto:true});
+  cancelAuto();
+  autoTimer=setTimeout(()=>{
+    autoTimer=null;
+    const nx=nextUnanswered();
+    if(nx!==-1){current=nx;render();$("questionCard").scrollIntoView({behavior:"smooth",block:"start"});}
+    else showResults();
+  },AUTO_DELAY);
+}
+
+function showFeedback(withCountdown){
+  const sel=answers[current];
+  const item=questions[current];
+  const fb=$("feedback");
+  fb.className="feedback";fb.innerHTML="";
+  if(sel===null)return;
+  const ok=isCorrect(current,sel);
+  fb.classList.add("visible",ok?"good":"bad");
+  const t=document.createElement("strong");t.textContent=ok?"✓ Дұрыс жауап!":"× Қате жауап";
+  const cl=document.createElement("p");cl.className="correct-line";cl.textContent=`Дұрыс жауап: ${item.a}`;
+  const ex=document.createElement("p");ex.textContent=item.e;
+  fb.append(t,cl,ex);
+  if(withCountdown){
+    const note=document.createElement("div");note.className="autonote";
+    note.textContent=nextUnanswered()!==-1?"Келесі сұраққа өтіп жатырмыз…":"Нәтиже дайындалып жатыр…";
+    const bar=document.createElement("div");bar.className="autobar";bar.innerHTML="<i></i>";
+    fb.append(note,bar);
+  }
+}
+
+function renderNav(){
+  const nav=$("questionNav");nav.innerHTML="";
+  questions.forEach((_,i)=>{
+    const b=document.createElement("button");b.type="button";b.textContent=i+1;
+    if(answers[i]!==null)b.classList.add(isCorrect(i,answers[i])?"answered":"wrong");
+    if(i===current)b.classList.add("current");
+    b.addEventListener("click",()=>{cancelAuto();current=i;$("notice").classList.remove("visible");render();$("questionCard").scrollIntoView({behavior:"smooth",block:"start"});});
+    nav.appendChild(b);
+  });
+}
+
+function updateProgress(){
+  const c=answers.filter(a=>a!==null).length;
+  const p=Math.round(c/questions.length*100);
+  $("progressFill").style.width=`${p}%`;
+  $("progressLabel").textContent=`${c} / ${questions.length}`;
+  $("progressPercent").textContent=`${p}%`;
+}
+
+function showResults(){
+  cancelAuto();
+  const fi=answers.findIndex(a=>a===null);
+  if(fi!==-1){current=fi;render();$("notice").classList.add("visible");$("questionCard").scrollIntoView({behavior:"smooth",block:"start"});return;}
+  const correct=answers.reduce((s,a,i)=>s+(isCorrect(i,a)?1:0),0);
+  const total=questions.length;
+  const pct=Math.round(correct/total*100);
+  const deg=pct*3.6;
+  $("questionCard").classList.add("hidden");
+  $("sidebar").classList.add("hidden");
+  $("hero").classList.add("hidden");
+  $("resultCard").classList.add("visible");
+  $("scoreRing").style.background=`conic-gradient(var(--primary) 0deg ${deg}deg,#e9eaf1 ${deg}deg 360deg)`;
+  $("scorePercent").textContent=`${pct}%`;
+  $("scorePoints").textContent=`${correct*POINTS_PER_QUESTION} / ${total*POINTS_PER_QUESTION} балл`;
+  $("correctCount").textContent=correct;
+  $("incorrectCount").textContent=total-correct;
+  $("finalPercent").textContent=`${pct}%`;
+  const title=$("resultTitle"),msg=$("resultMessage");
+  if(pct>=90){title.textContent="Өте жақсы нәтиже!";msg.textContent="Философия тақырыптарын өте жақсы меңгергенсіз.";}
+  else if(pct>=75){title.textContent="Жақсы нәтиже!";msg.textContent="Негізгі тақырыптарды жақсы білесіз.";}
+  else if(pct>=50){title.textContent="Орташа нәтиже";msg.textContent="Кейбір тақырыптарды қайта қарастырған дұрыс.";}
+  else{title.textContent="Қайталау қажет";msg.textContent="Түсіндірмелерді оқып, тестті қайта орындап көріңіз.";}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function restart(){
+  cancelAuto();buildQuiz();
+  $("resultCard").classList.remove("visible");
+  $("questionCard").classList.remove("hidden");
+  $("sidebar").classList.remove("hidden");
+  $("hero").classList.remove("hidden");
+  $("notice").classList.remove("visible");
+  render();window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("prevButton").addEventListener("click",()=>{cancelAuto();if(current>0){current--;$("notice").classList.remove("visible");render();}});
+$("nextButton").addEventListener("click",()=>{cancelAuto();if(current<questions.length-1){current++;$("notice").classList.remove("visible");render();}});
+$("submitButton").addEventListener("click",showResults);
+$("restartButton").addEventListener("click",restart);
+$("shuffleButton").addEventListener("click",()=>{if(answers.some(a=>a!==null)&&!confirm("Тест жаңа ретпен басынан басталады. Жалғастырасыз ба?"))return;restart();});
+
+buildQuiz();render();
+</script>
 </body>
 </html>
